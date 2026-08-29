@@ -1,0 +1,36 @@
+<view class="page category-page {{themeClass}}" style="background: {{pageBg}};">
+  <view class="appbar">
+    <view class="appbar-title">分类管理</view>
+  </view>
+
+  <view class="segment">
+    <view class="seg-item {{tab==='sku'?'active':''}}" bindtap="switchTab" data-tab="sku">原料分类</view>
+    <view class="seg-item {{tab==='recipe'?'active':''}}" bindtap="switchTab" data-tab="recipe">配方分类</view>
+  </view>
+
+  <view class="cat-list">
+    <view wx:for="{{tab==='sku'?skuCats:recipeCats}}" wx:key="*this" class="cat-row">
+      <text class="cat-name">{{item}}</text>
+      <view class="cat-del" catchtap="removeCat" data-name="{{item}}">删除</view>
+    </view>
+  </view>
+
+  <view class="add-row">
+    <input class="add-input" value="{{newName}}" placeholder="新增分类名称" bindinput="onNewName" confirm-type="done" bindconfirm="addCat"/>
+    <button class="btn primary add-btn" bindtap="addCat" disabled="{{saving}}">添加</button>
+  </view>
+
+  <view class="tip">删除分类会将其下数据迁移到列表首个分类，不会丢失记录。</view>
+
+  <!-- 全局自绘确认弹窗 -->
+  <view wx:if="{{_modal.show}}" class="modal-mask {{_modal.themeClass}}" catchtouchmove="onModalNoop">
+    <view class="modal-box" catchtouchmove="onModalNoop">
+      <view class="modal-title">{{_modal.title}}</view>
+      <view class="modal-content">{{_modal.content}}</view>
+      <view class="modal-actions">
+        <button wx:if="{{_modal.showCancel}}" class="btn modal-btn-cancel" bindtap="onModalCancel">{{_modal.cancelText}}</button>
+        <button class="btn {{_modal.danger ? 'danger' : 'modal-btn-ok'}}" bindtap="onModalConfirm">{{_modal.confirmText}}</button>
+      </view>
+    </view>
+  </view>
+</view>

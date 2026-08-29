@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>咖啡库存 · 管理后台</title>
+  <style>
+:root {
+  --primary: #6F4E37;
+  --secondary: #A9826F;
+  --bg: #F7F3EE;
+  --card: #fff;
+  --accent: #D98E3B;
+  --success: #5B8C5A;
+  --warning: #E0A800;
+  --danger: #C0492F;
+  --text: #2E241F;
+  --subtext: #8A7B70;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+}
+.brand { font-size: 18px; font-weight: 700; }
+.user { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.link-btn { background: transparent; border: none; color: #fff; cursor: pointer; text-decoration: underline; font-size: 13px; }
+.nav {
+  display: flex;
+  gap: 8px;
+  padding: 12px 24px;
+  background: #fff;
+  border-bottom: 1px solid #ece5dc;
+  flex-wrap: wrap;
+}
+.nav-btn {
+  border: none;
+  background: transparent;
+  color: var(--subtext);
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.nav-btn.active { background: var(--primary); color: #fff; }
+main { padding: 20px 24px; max-width: 1200px; margin: 0 auto; }
+.tab { animation: fade .2s ease; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.filters {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: var(--card);
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+.filters select, .filters input {
+  padding: 8px 10px;
+  border: 1px solid #ece5dc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.filters input[type="date"] { width: 140px; }
+.filters input:not([type="date"]) { width: 150px; }
+.btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.ghost { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+.btn.block { width: 100%; }
+.meta { color: var(--subtext); margin-bottom: 10px; font-size: 13px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(111,78,55,0.06);
+}
+th, td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #f0eae3;
+  font-size: 13px;
+}
+th { background: #faf6f1; color: var(--subtext); font-weight: 600; }
+tr:hover td { background: #fdfbf8; }
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.tag.in { background: rgba(91,140,90,0.15); color: var(--success); }
+.tag.out { background: rgba(217,142,59,0.15); color: var(--accent); }
+.tag.normal { background: #eee; color: #666; }
+.tag.pending { background: rgba(224,168,0,0.18); color: #b58600; }
+.tag.error { background: rgba(192,73,47,0.15); color: var(--danger); }
+.tag.low { background: rgba(192,73,47,0.15); color: var(--danger); }
+.tag.ok { background: rgba(91,140,90,0.15); color: var(--success); }
+.tag.danger { background: rgba(192,73,47,0.15); color: var(--danger); }
+.tag.warn { background: rgba(224,168,0,0.18); color: #b58600; }
+.pager { display: flex; gap: 12px; align-items: center; justify-content: flex-end; margin-top: 14px; }
+.subnav { display: flex; gap: 8px; margin-bottom: 14px; }
+.card { background: var(--card); border-radius: 12px; padding: 20px; box-shadow: 0 4px 20px rgba(111,78,55,0.06); max-width: 720px; }
+.card h3 { margin: 0 0 8px; color: var(--primary); }
+input[type="file"] { display: block; margin-top: 8px; }
+.imp-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid #f0eae3; border-radius: 10px; margin-bottom: 8px; }
+.imp-row.ok { border-color: rgba(91,140,90,0.4); }
+.imp-row.bad { border-color: rgba(192,73,47,0.3); background: #fff7f5; }
+.imp-name { font-weight: 600; font-size: 14px; }
+.imp-sub { font-size: 12px; color: var(--subtext); margin-top: 4px; }
+.imp-reason { color: var(--danger); font-weight: 400; }
+.imp-flag { font-size: 12px; color: var(--subtext); white-space: nowrap; }
+.mask { position: fixed; inset: 0; background: rgba(46,36,31,0.55); display: none; align-items: center; justify-content: center; z-index: 50; }
+.login-card { background: #fff; border-radius: 16px; padding: 28px; width: 320px; box-shadow: 0 10px 40px rgba(0,0,0,0.25); }
+.login-card h2 { margin: 0 0 4px; color: var(--primary); }
+.login-card input { width: 100%; padding: 10px 12px; margin-top: 12px; border: 1px solid #ece5dc; border-radius: 8px; font-size: 14px; }
+.login-card .btn { margin-top: 16px; }
+.err { color: var(--danger); font-size: 13px; margin-top: 10px; min-height: 1em; }
+.modal-close { color: var(--subtext); text-decoration: none; margin-top: 12px; font-size: 13px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">☕ 咖啡库存 · 管理后台</div>
+    <div class="user">
+      <span id="userName">—</span>
+      <button id="changePwdBtn" class="link-btn">修改密码</button>
+      <button id="logoutBtn" class="link-btn">退出</button>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <button class="nav-btn active" data-tab="logs">出入库记录</button>
+    <button class="nav-btn" data-tab="stock">库存总览</button>
+    <button class="nav-btn" data-tab="alert">预警管理</button>
+    <button class="nav-btn" data-tab="recipe">配方成本</button>
+    <button class="nav-btn" data-tab="import">采购导入</button>
+  </nav>
+
+  <main>
+    <section id="tab-logs" class="tab">
+      <div class="filters">
+        <select id="fType"><option value="">全部类型</option><option value="in">入库</option><option value="out">出库</option></select>
+        <select id="fStatus"><option value="">全部状态</option><option value="normal">正常</option><option value="pending">待核对</option><option value="error">异常</option></select>
+        <input id="fSku" placeholder="原料关键字" />
+        <input id="fOperator" placeholder="操作人" />
+        <input id="fStart" type="date" /><span>~</span><input id="fEnd" type="date" />
+        <button class="btn" id="btnQuery">查询</button>
+        <button class="btn ghost" id="btnExport">导出 CSV</button>
+      </div>
+      <div class="meta" id="logsMeta"></div>
+      <table><thead><tr><th>时间</th><th>类型</th><th>原料</th><th>数量</th><th>单价</th><th>金额</th><th>操作人</th><th>来源</th><th>状态</th></tr></thead><tbody id="logsBody"></tbody></table>
+      <div class="pager"><button class="btn ghost" id="prevPage">上一页</button><span id="pageInfo">1 / 1</span><button class="btn ghost" id="nextPage">下一页</button></div>
+    </section>
+
+    <section id="tab-stock" class="tab" style="display:none">
+      <div class="meta" id="stockMeta">实时库存快照（按原料汇总各批次）</div>
+      <table><thead><tr><th>原料</th><th>分类</th><th>当前库存</th><th>单位</th><th>安全库存</th><th>库存金额</th><th>状态</th></tr></thead><tbody id="stockBody"></tbody></table>
+    </section>
+
+    <section id="tab-alert" class="tab" style="display:none">
+      <div class="subnav"><button class="nav-btn active" data-atab="low">低库存</button><button class="nav-btn" data-atab="near">临期</button></div>
+      <table><thead><tr><th>原料</th><th>类型</th><th>说明</th><th>状态</th><th>操作</th></tr></thead><tbody id="alertBody"></tbody></table>
+    </section>
+
+    <section id="tab-recipe" class="tab" style="display:none">
+      <table><thead><tr><th>产品</th><th>分类</th><th>用料</th><th>单杯成本</th></tr></thead><tbody id="recipeBody"></tbody></table>
+    </section>
+
+    <section id="tab-import" class="tab" style="display:none">
+      <div class="card">
+        <h3>采购单据导入</h3>
+        <p class="meta">支持 Excel/CSV 模板，或拍照/选图走腾讯云 OCR 识别（配置了模板 TEMPLATE_ID 走「智能结构化·按模板」更准，未配置则通用 OCR）。图片建议小于 2MB。需先在小程序「我的 → 初始化示例数据」使原料存在。</p>
+        <input type="file" id="importFile" accept=".xlsx,.xls,.csv,.png,.jpg,.jpeg" />
+        <div style="margin-top:12px; display:flex; gap:10px;"><button class="btn" id="importBtn" disabled>解析并预览</button><button class="btn ghost" id="importConfirm" disabled>导入有效行</button></div>
+        <div class="meta" id="importMsg" style="margin-top:12px;"></div>
+        <div id="importList" style="margin-top:12px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="loginMask" class="mask">
+    <div class="login-card">
+      <h2>后台登录</h2>
+      <p class="meta">请输入管理员账号</p>
+      <input id="username" placeholder="账号" />
+      <input id="password" type="password" placeholder="密码" />
+      <button id="loginBtn" class="btn block">登录</button>
+      <div id="loginErr" class="err"></div>
+      <p class="meta" style="margin-top:10px;">默认账号 admin / Admin@123，登录后请尽快修改密码。</p>
+    </div>
+  </div>
+
+  <div id="pwdMask" class="mask">
+    <div class="login-card">
+      <h2>修改密码</h2>
+      <input id="oldPwd" type="password" placeholder="原密码" />
+      <input id="newPwd" type="password" placeholder="新密码（≥6 位）" />
+      <input id="newPwd2" type="password" placeholder="确认新密码" />
+      <button id="pwdBtn" class="btn block">提交修改</button>
+      <div id="pwdErr" class="err"></div>
+      <button id="pwdClose" class="link-btn modal-close">取消</button>
+    </div>
+  </div>
+
+  <script>
+const GW_URL = '/release/gw'
+
+const store = {
+  token: localStorage.getItem('cs_token') || '',
+  user: localStorage.getItem('cs_user') || '',
+  tab: 'logs', alertTab: 'low',
+  logs: [], page: 1, total: 0,
+  filter: { type: '', status: '', sku: '', operator: '', start: '', end: '' },
+  stock: [], alerts: [], recipes: [],
+  importFile: null, importRows: []
+}
+const $ = id => document.getElementById(id)
+
+async function gwFetch(body) {
+  const res = await fetch(GW_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+  if (!res.ok) throw new Error('网络错误 ' + res.status)
+  return res.json()
+}
+
+async function boot() { bindUI(); if (store.token) showApp(); else showLogin() }
+function showApp() { $('loginMask').style.display = 'none'; $('userName').textContent = store.user || '管理员'; showTab('logs') }
+function showLogin() { $('loginMask').style.display = 'flex' }
+
+async function callFn(name, data = {}) {
+  const payload = Object.assign({ token: store.token }, data)
+  const r = await gwFetch({ op: 'call', fn: name, data: payload })
+  if (!r) throw new Error('调用失败')
+  if (r.code === 401) { store.token=''; localStorage.removeItem('cs_token'); showLogin(); throw new Error(r.message||'登录已失效') }
+  if (r.code !== 0) throw new Error(r.message||'调用失败')
+  return r
+}
+
+async function doLogin() {
+  const u = $('username').value.trim(), p = $('password').value, err = $('loginErr'); err.textContent=''
+  if (!u||!p) { err.textContent='请输入账号和密码'; return }
+  $('loginBtn').disabled=true
+  try {
+    const res = await callFn('webLogin', {action:'login', username:u, password:p})
+    store.token = res.token; store.user = res.username
+    localStorage.setItem('cs_token', res.token); localStorage.setItem('cs_user', res.username)
+    $('password').value=''; showApp()
+  } catch(e){ err.textContent = e.message||'登录失败' }
+  finally{ $('loginBtn').disabled=false }
+}
+async function doLogout() {
+  try{ await callFn('webLogin', {action:'logout', token:store.token}) }catch(e){}
+  store.token=''; store.user=''; localStorage.removeItem('cs_token'); localStorage.removeItem('cs_user'); showLogin()
+}
+async function doChangePwd() {
+  const old=$('oldPwd').value, n1=$('newPwd').value, n2=$('newPwd2').value, err=$('pwdErr'); err.textContent=''
+  if(!old||!n1||!n2){err.textContent='请填写完整';return}
+  if(n1.length<6){err.textContent='新密码至少 6 位';return}
+  if(n1!==n2){err.textContent='两次输入不一致';return}
+  $('pwdBtn').disabled=true
+  try{
+    const res = await callFn('webLogin', {action:'changePassword', oldPwd:old, newPwd:n1})
+    alert(res.message||'密码已修改，请重新登录')
+    store.token=''; store.user=''; localStorage.removeItem('cs_token'); localStorage.removeItem('cs_user')
+    $('pwdMask').style.display='none'; $('oldPwd').value=''; $('newPwd').value=''; $('newPwd2').value=''; showLogin()
+  }catch(e){err.textContent=e.message||'修改失败'}
+  finally{$('pwdBtn').disabled=false}
+}
+
+function bindUI() {
+  document.querySelectorAll('.nav-btn[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)))
+  document.querySelectorAll('.subnav .nav-btn[data-atab]').forEach(b=>b.addEventListener('click',()=>showAlertTab(b.dataset.atab)))
+  $('loginBtn').addEventListener('click',doLogin)
+  $('password').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()})
+  $('logoutBtn').addEventListener('click',doLogout)
+  $('changePwdBtn').addEventListener('click',()=>{$('pwdMask').style.display='flex';$('pwdErr').textContent=''})
+  $('pwdClose').addEventListener('click',()=>{$('pwdMask').style.display='none'})
+  $('pwdBtn').addEventListener('click',doChangePwd)
+  $('newPwd2').addEventListener('keydown',e=>{if(e.key==='Enter')doChangePwd()})
+  $('fType').addEventListener('change',()=>{store.filter.type=$('fType').value;loadLogs(1)})
+  $('fStatus').addEventListener('change',()=>{store.filter.status=$('fStatus').value;loadLogs(1)})
+  $('fStart').addEventListener('change',()=>{store.filter.start=$('fStart').value;loadLogs(1)})
+  $('fEnd').addEventListener('change',()=>{store.filter.end=$('fEnd').value;loadLogs(1)})
+  $('btnQuery').addEventListener('click',()=>{store.filter.sku=$('fSku').value.trim();store.filter.operator=$('fOperator').value.trim();loadLogs(1)})
+  $('btnExport').addEventListener('click',exportLogs)
+  $('prevPage').addEventListener('click',()=>{if(store.page>1)loadLogs(store.page-1)})
+  $('nextPage').addEventListener('click',()=>{if(store.page*20<store.total)loadLogs(store.page+1)})
+  $('alertBody').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)resolveAlert(b.dataset.id)})
+  $('importFile').addEventListener('change',onImportFile)
+  $('importBtn').addEventListener('click',doImport)
+  $('importConfirm').addEventListener('click',confirmImport)
+}
+
+function showTab(tab) {
+  store.tab=tab
+  document.querySelectorAll('.nav-btn[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))
+  ['logs','stock','alert','recipe','import'].forEach(t=>{$('tab-'+t).style.display=(t===tab)?'':'none'})
+  if(tab==='logs')loadLogs(store.page)
+  if(tab==='stock')loadStock()
+  if(tab==='alert')loadAlerts()
+  if(tab==='recipe')loadRecipes()
+}
+function showAlertTab(t){store.alertTab=t;document.querySelectorAll('.subnav .nav-btn[data-atab]').forEach(b=>b.classList.toggle('active',b.dataset.atab===t));loadAlerts()}
+
+async function loadLogs(p){if(p)store.page=p;try{const f=store.filter;const r=await callFn('stockLogs',{action:'list',type:f.type,status:f.status,skuKeyword:f.sku,operator:f.operator,start:f.start,end:f.end,page:store.page,pageSize:20});store.logs=r.list||[];store.total=r.total||0;renderLogs()}catch(e){$('logsMeta').textContent=e.message}}
+function renderLogs(){const t=store.logs.reduce((s,x)=>s+(x.amount||0),0);$('logsMeta').textContent=`共 ${store.total} 条 · 本页 ${store.logs.length} 条 · 金额合计 ¥${t.toFixed(2)}`;$('logsBody').innerHTML=store.logs.map(x=>`<tr><td>${fmt(x.time)}</td><td><span class="tag ${x.type}">${x.type==='in'?'入库':'出库'}</span></td><td>${x.skuName}</td><td>${x.quantity}${x.unit||''}</td><td>¥${(x.unitPrice||0).toFixed(2)}</td><td>¥${(x.amount||0).toFixed(2)}</td><td>${x.operator||'—'}</td><td>${x.source||'—'}</td><td><span class="tag ${x.status==='void'?'error':'normal'}">${x.status==='void'?'已冲红':'正常'}</span></td></tr>`).join('');$('pageInfo').textContent=`${store.page} / ${Math.max(1,Math.ceil(store.total/20))}`}
+
+async function loadStock(){try{const r=await callFn('stockLogs',{action:'snapshot'});store.stock=(r.list||[]).map(s=>({...s,low:s.safetyStock!=null&&s.qty<s.safetyStock}));const t=store.stock.reduce((s,x)=>s+(x.value||0),0);$('stockMeta').textContent=`库存总额 ¥${t.toFixed(2)} · ${store.stock.length} 种原料`;$('stockBody').innerHTML=store.stock.map(s=>`<tr><td>${s.name}</td><td>${s.category||'未分类'}</td><td>${s.qty}${s.unit}</td><td>${s.unit}</td><td>${s.safetyStock}${s.unit}</td><td>¥${(s.value||0).toFixed(2)}</td><td>${s.low?'<span class="tag low">低于安全库存</span>':'<span class="tag ok">正常</span>'}</td></tr>`).join('')}catch(e){$('stockMeta').textContent=e.message}}
+
+async function loadAlerts(){try{const r=await callFn('alerts',{action:'list',type:store.alertTab});store.alerts=r.list||[];$('alertBody').innerHTML=store.alerts.length?store.alerts.map(a=>`<tr><td>${a.skuName}</td><td>${a.type==='low_stock'?'低库存':'临期'}</td><td>${a.message||''}</td><td>${a.status==='active'?'<span class="tag pending">待处理</span>':'<span class="tag ok">已处理</span>'}</td><td>${a.status==='active'?'<button class="btn ghost" data-id="'+a._id+'">标记处理</button>':''}</td></tr>`).join(''):'<tr><td colspan="5" style="text-align:center;color:var(--subtext)">暂无预警</td></tr>'}catch(e){$('alertBody').innerHTML='<tr><td colspan="5">'+e.message+'</td></tr>'}}
+async function resolveAlert(id){try{await callFn('alerts',{action:'resolve',id,note:'Web 后台处理'});loadAlerts()}catch(e){alert(e.message)}}
+
+async function loadRecipes(){try{const r=await callFn('recipe',{action:'list'});store.recipes=r.list||[];$('recipeBody').innerHTML=store.recipes.map(r=>`<tr><td>${r.productName}</td><td>${r.category||'未分类'}</td><td>${(r.items||[]).map(i=>i.skuName+(i.amount?'×'+i.amount+i.unit:'')).join('、')}</td><td>¥${r.cost||0}</td></tr>`).join('')}catch(e){$('recipeBody').innerHTML='<tr><td colspan="4">'+e.message+'</td></tr>'}}
+
+async function exportLogs(){try{const f=store.filter;const r=await callFn('stockLogs',{action:'list',type:f.type,status:f.status,skuKeyword:f.sku,operator:f.operator,start:f.start,end:f.end,page:1,pageSize:1000});const list=r.list||[];const h=['时间','类型','原料','数量','单位','单价','金额','操作人','来源','批次','状态'];const rows=list.map(x=>[fmt(x.time),x.type==='in'?'入库':'出库',x.skuName,x.quantity,x.unit||'',x.unitPrice||'',x.amount||'',x.operator||'',x.source||'',x.batchNo||'',x.status==='void'?'已冲红':'正常']);const csv=[h,...rows].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='stock_logs.csv';a.click()}catch(e){$('logsMeta').textContent=e.message}}
+
+function fmt(d){if(!d)return '—';if(typeof d==='string')return d;try{return new Date(d.$date||d).toLocaleString('zh-CN')}catch(e){return '—'}}
+
+function onImportFile(e){const f=e.target.files[0];store.importFile=f;$('importBtn').disabled=!f;$('importConfirm').disabled=true;$('importMsg').textContent=f?'已选择：'+f.name:'';$('importList').innerHTML=''}
+function fileToBase64(f){return new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>{const r=fr.result||'';resolve(r.split(',')[1]||r)};fr.onerror=reject;fr.readAsDataURL(f)})}
+async function doImport(){const f=store.importFile;if(!f)return;const ext=f.name.split('.').pop().toLowerCase();const msg=$('importMsg');msg.textContent='上传并解析中…';try{const b64=await fileToBase64(f);const up=await gwFetch({op:'upload',fileName:f.name,content:b64});if(up.code!==0)throw new Error(up.message||'上传失败');const res=await callFn('batchParse',{fileID:up.fileID,ext});if(res.needOcr){msg.textContent=res.message;return}store.importRows=res.rows||[];renderImport(res.rows||[],res.ocrMode?res.message:'');$('importConfirm').disabled=!store.importRows.some(r=>r.valid)}catch(e){msg.textContent='解析失败：'+(e.message||e)}}
+function renderImport(rows,note){const msg=$('importMsg');const valid=rows.filter(r=>r.valid).length;msg.textContent=(note?note+'；':'')+'共 '+rows.length+' 行，有效可导入 '+valid+' 行';$('importList').innerHTML=rows.map(r=>'<div class="imp-row '+(r.valid?'ok':'bad')+'"><div><div class="imp-name">'+(r.skuName||'(未识别名称)')+(r.valid?'':' <span class="imp-reason">'+(r.reason||'无效')+'</span>')+'</div><div class="imp-sub">数量 '+r.quantity+' · 单价 ¥'+r.unitPrice+' · 批次 '+(r.batchNo||'—')+' · 到期 '+(r.expiryDate||'—')+(r.raw?'<br>原文：'+r.raw:'')+'</div></div><div class="imp-flag">'+(r.valid?'可导入':'跳过')+'</div></div>').join('')}
+async function confirmImport(){const rows=store.importRows.filter(r=>r.valid);if(!rows.length){$('importMsg').textContent='没有可导入的有效行';return}let ok=0;for(const r of rows){try{await callFn('stockIn',{skuId:r.skuId,quantity:r.quantity,unitPrice:r.unitPrice,batchNo:r.batchNo,inDate:r.inDate,expiryDate:r.expiryDate,source:'Web批量导入',operator:store.user});ok++}catch(e){}}$('importMsg').textContent='已导入 '+ok+'/'+rows.length+' 条有效记录';store.importRows=[];$('importList').innerHTML='';$('importConfirm').disabled=true}
+
+window.addEventListener('DOMContentLoaded', boot)
+  </script>
+</body>
+</html>

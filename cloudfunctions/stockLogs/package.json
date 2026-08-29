@@ -1,0 +1,9 @@
+{
+  "name": "stockLogs",
+  "version": "1.0.0",
+  "description": "出入库流水查询与库存快照",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,53 @@
+<view class="login-page {{themeClass}}">
+  <scroll-view class="login-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+  <view class="login-card">
+    <view class="brand-badge">☕</view>
+    <view class="brand-name">熊谷缘库存管理</view>
+    <view class="brand-sub">咖啡店原料 · 出入库 · 成本预警</view>
+
+    <button class="avatar-picker" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill"/>
+      <view wx:else class="avatar-img avatar-placeholder">
+        <text class="plus">＋</text>
+      </view>
+      <view class="avatar-tip">{{avatarUrl ? '点击更换头像' : '点击选择微信头像'}}</view>
+    </button>
+
+    <view class="field">
+      <view class="field-label">昵称</view>
+      <view class="input-wrap">
+        <input
+          type="nickname"
+          class="field-input"
+          value="{{nickname}}"
+          placeholder="请输入昵称"
+          placeholder-class="ph"
+          bindinput="onNicknameInput"
+          bindblur="onNicknameInput"
+        />
+      </view>
+    </view>
+
+    <button class="btn primary block submit-btn" bindtap="submit" disabled="{{!canSubmit || submitting}}">
+      {{submitting ? '授权中…' : '授权并进入'}}
+    </button>
+    <view class="privacy">
+      授权即表示同意
+      <text class="privacy-link" data-type="agreement" bindtap="openPolicy">《用户协议》</text>
+      与
+      <text class="privacy-link" data-type="privacy" bindtap="openPolicy">《隐私政策》</text>
+    </view>
+
+    <!-- 用户协议/隐私政策弹层 -->
+    <view class="mask {{themeClass}}" wx:if="{{policySheet}}" catchtouchmove="noop" bindtap="closePolicy">
+      <view class="sheet" catchtouchmove="noop" catchtap="noop">
+        <view class="sheet-close" bindtap="closePolicy">✕</view>
+        <view class="sheet-title">{{policyType==='agreement'?'用户协议':'隐私政策'}}</view>
+        <scroll-view scroll-y class="policy-content">
+          <rich-text nodes="{{policyType==='agreement'?policyAgreement:policyPrivacy}}"></rich-text>
+        </scroll-view>
+      </view>
+    </view>
+  </view>
+  </scroll-view>
+</view>

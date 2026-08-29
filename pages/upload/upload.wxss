@@ -1,0 +1,100 @@
+/* 上传采购单据页 - 莫兰迪主题 */
+.segment { margin-bottom: 32rpx; }
+.card { padding: 32rpx; margin-bottom: 32rpx; }
+
+.stock-badge { display: inline-flex; align-items: baseline; gap: 8rpx; background: #E3DED7; border-radius: 16rpx; padding: 16rpx 24rpx; }
+.stock-num { font-size: 48rpx; font-weight: 700; color: #2F5D50; }
+.stock-unit { font-size: 24rpx; color: #6B6B66; }
+
+.image-picker { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16rpx; padding: 60rpx 0; background: #F4F3F0; border: 2rpx dashed #E3DED7; border-radius: 16rpx; }
+.image-picker-ico { font-size: 60rpx; }
+.image-picker-txt { font-size: 24rpx; color: #6B6B66; }
+.receipt-img { width: 100%; height: 320rpx; border-radius: 16rpx; background: #F4F3F0; }
+
+.upload-zone { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16rpx; padding: 80rpx 32rpx; background: #F4F3F0; border: 2rpx dashed #E3DED7; border-radius: 24rpx; }
+.upload-ico { font-size: 72rpx; }
+.upload-title { font-size: 32rpx; font-weight: 600; color: #3E3833; }
+.upload-hint { font-size: 24rpx; color: #6B6B66; }
+
+.upload-file { display: flex; align-items: center; gap: 16rpx; background: #F4F3F0; border-radius: 16rpx; padding: 32rpx; }
+.file-info { flex: 1; min-width: 0; }
+.file-name { font-size: 28rpx; font-weight: 600; color: #3E3833; display: block; }
+.file-status { font-size: 24rpx; color: #6B6B66; }
+.file-status.success { color: #2F5D50; }
+.file-remove { width: 56rpx; height: 56rpx; line-height: 52rpx; text-align: center; background: #F4E4E4; color: #B23B2E; border-radius: 50%; font-size: 32rpx; font-weight: 700; }
+.ocr-note { margin-top: 16rpx; font-size: 24rpx; color: #D4B898; background: #F5EDDD; padding: 16rpx; border-radius: 16rpx; }
+
+.row-card { background: #F4F3F0; border-radius: 16rpx; padding: 16rpx 32rpx; margin-bottom: 16rpx; border-left: 8rpx solid #2F5D50; }
+.row-card.invalid { border-left-color: #B23B2E; background: #F4E4E4; }
+.row-card.imported { border-left-color: #98ACB8; }
+.row-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8rpx; }
+.row-name { font-size: 28rpx; font-weight: 600; color: #3E3833; }
+.row-body { font-size: 24rpx; color: #6B6B66; }
+.row-action { margin-top: 16rpx; }
+.row-action .btn { width: auto; padding: 14rpx 32rpx; font-size: 24rpx; }
+.row-reason { font-size: 24rpx; color: #6B6B66; margin-top: 8rpx; }
+
+/* ===== 主题跟随：上传页专属类隔离，防切主题后仍是莫兰迪 ===== */
+.theme-minimal .stock-num { color: #1565C0; }
+.theme-minimal .stock-unit { color: #616161; }
+.theme-minimal .image-picker,
+.theme-minimal .upload-zone,
+.theme-minimal .upload-file,
+.theme-minimal .receipt-img { background: #F5F7FA; border-color: #E0E6EE; }
+.theme-minimal .upload-title { color: #212121; }
+.theme-minimal .upload-hint,
+.theme-minimal .image-picker-txt { color: #616161; }
+.theme-minimal .ocr-note { color: #616161; background: #ECEFF1; }
+.theme-minimal .file-name { color: #212121; }
+.theme-minimal .file-status { color: #616161; }
+.theme-minimal .file-status.success { color: #1565C0; }
+.theme-minimal .file-remove { background: #FFEBEE; color: #D32F2F; }
+.theme-minimal .row-card { background: #F5F7FA; border-left-color: #1565C0; }
+.theme-minimal .row-card.invalid { background: #FFEBEE; border-left-color: #D32F2F; }
+.theme-minimal .row-card.imported { border-left-color: #9AA4B2; }
+.theme-minimal .row-name { color: #212121; }
+.theme-minimal .row-body,
+.theme-minimal .row-reason { color: #616161; }
+
+.theme-tech .stock-num { color: #4FC3F7; }
+.theme-tech .stock-unit { color: #9E9E9E; }
+.theme-tech .image-picker,
+.theme-tech .upload-zone,
+.theme-tech .upload-file,
+.theme-tech .receipt-img { background: #232348; border-color: rgba(41,121,255,0.25); }
+.theme-tech .upload-title { color: #FFFFFF; }
+.theme-tech .upload-hint,
+.theme-tech .image-picker-txt { color: #9E9E9E; }
+.theme-tech .ocr-note { color: #BDBDBD; background: rgba(41,121,255,0.10); }
+.theme-tech .file-name { color: #FFFFFF; }
+.theme-tech .file-status { color: #9E9E9E; }
+.theme-tech .file-status.success { color: #4FC3F7; }
+.theme-tech .file-remove { background: rgba(244,67,54,0.18); color: #FF5252; }
+.theme-tech .row-card { background: #232348; border-left-color: #4FC3F7; }
+.theme-tech .row-card.invalid { background: rgba(244,67,54,0.18); border-left-color: #FF5252; }
+.theme-tech .row-card.imported { border-left-color: #90A4AE; }
+.theme-tech .row-name { color: #FFFFFF; }
+.theme-tech .row-body,
+.theme-tech .row-reason { color: #BDBDBD; }
+
+/* ===== 莫兰迪橙主题跟随 ===== */
+.theme-morandi .stock-num { color: #C08A5E; }
+.theme-morandi .stock-unit { color: #8A837B; }
+.theme-morandi .image-picker,
+.theme-morandi .upload-zone,
+.theme-morandi .upload-file,
+.theme-morandi .receipt-img { background: #FFFFFF; border-color: rgba(196,176,158,0.45); }
+.theme-morandi .upload-title { color: #3E3833; }
+.theme-morandi .upload-hint,
+.theme-morandi .image-picker-txt { color: #8A837B; }
+.theme-morandi .ocr-note { color: #8A837B; background: rgba(196,176,158,0.30); }
+.theme-morandi .file-name { color: #3E3833; }
+.theme-morandi .file-status { color: #8A837B; }
+.theme-morandi .file-status.success { color: #C08A5E; }
+.theme-morandi .file-remove { background: rgba(192,113,94,0.16); color: #B25E4E; }
+.theme-morandi .row-card { background: #FFFFFF; border-left-color: #C08A5E; }
+.theme-morandi .row-card.invalid { background: rgba(192,113,94,0.16); border-left-color: #B25E4E; }
+.theme-morandi .row-card.imported { border-left-color: #A89C8E; }
+.theme-morandi .row-name { color: #3E3833; }
+.theme-morandi .row-body,
+.theme-morandi .row-reason { color: #8A837B; }

@@ -1,0 +1,27 @@
+<view class="page {{themeClass}}">
+  <view class="appbar">
+    <view class="appbar-title">主题中心</view>
+    <view class="appbar-action" bindtap="back">返回</view>
+  </view>
+
+  <view class="hero">
+    <view class="hero-title">{{themes.length}} 套主题，一套结构</view>
+    <view class="hero-sub">切换后所有页面即时生效</view>
+  </view>
+
+  <view wx:for="{{themes}}" wx:key="key" class="card theme-item {{current===item.key?'active':''}}" bindtap="pick" data-key="{{item.key}}">
+    <view class="flex center gap-sm">
+      <view class="swatch" style="background:{{item.swatch}}"></view>
+      <view class="flex-1">
+        <view class="t-name">{{item.name}}<text wx:if="{{current===item.key}}" class="tag green" style="margin-left:12rpx">使用中</text></view>
+        <view class="t-desc muted">{{item.desc}}</view>
+      </view>
+      <view class="arrow muted" wx:if="{{current===item.key}}">✓</view>
+    </view>
+    <view class="palette">
+      <view class="pal" style="background:{{item.swatch}}"></view>
+      <view class="pal" style="background:{{item.bg}};border:1rpx solid #E0E0E0"></view>
+      <view class="pal" style="background:#FFFFFF;border:1rpx solid #E0E0E0"></view>
+    </view>
+  </view>
+</view>

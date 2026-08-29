@@ -1,0 +1,52 @@
+<view class="page supplier-page {{themeClass}}" style="background: {{pageBg}};">
+  <view class="appbar">
+    <view class="appbar-title">供货商管理</view>
+    <view wx:if="{{canDelete}}" class="appbar-action" bindtap="toggleSelect">{{selecting ? '完成' : '批量管理'}}</view>
+  </view>
+
+  <view class="add-row">
+    <input class="add-input" value="{{newName}}" placeholder="新增供货商名称" bindinput="onNewName" confirm-type="done" bindconfirm="addSupplier"/>
+    <button class="btn primary add-btn" bindtap="addSupplier" disabled="{{saving}}">添加</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty"><view class="empty-text">加载中…</view></view>
+
+  <block wx:elif="{{list.length}}">
+    <view wx:for="{{list}}" wx:key="index" class="sup-row {{selecting?'sel-mode':''}}" data-idx="{{index}}" bindtap="{{selecting?'toggleSelect':'noop'}}">
+      <view wx:if="{{selecting}}" class="sup-check" catchtap="toggleSelect" data-idx="{{index}}">
+        <view class="check-circle {{selected[index]?'checked':''}}">{{selected[index]?'✓':''}}</view>
+      </view>
+      <text class="sup-name">{{item}}</text>
+      <view wx:if="{{!selecting && canDelete}}" class="sup-actions">
+        <view class="sup-del" catchtap="removeOne" data-idx="{{index}}">删除</view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:else class="empty">
+    <view class="empty-emoji">🚚</view>
+    <view class="empty-text">暂无供货商，上方可添加</view>
+  </view>
+
+  <view wx:if="{{!canDelete && !loading}}" class="tip">仅管理员可删除供货商</view>
+
+  <!-- 底部批量操作栏 -->
+  <view wx:if="{{selecting}}" class="bottom-ops">
+    <view class="ops-info">已选 <text class="ops-count">{{selectedCount}}</text> 项</view>
+    <button class="btn danger" bindtap="removeBatch" disabled="{{selectedCount===0 || saving}}">删除选中</button>
+    <button class="btn ghost" bindtap="selectAll">{{allSelected ? '取消全选' : '全选'}}</button>
+    <button class="btn primary" bindtap="toggleSelect">完成</button>
+  </view>
+</view>
+
+<!-- 全局自绘确认弹窗 -->
+<view wx:if="{{_modal.show}}" class="modal-mask {{_modal.themeClass}}" catchtouchmove="onModalNoop">
+  <view class="modal-box" catchtouchmove="onModalNoop">
+    <view class="modal-title">{{_modal.title}}</view>
+    <view class="modal-content">{{_modal.content}}</view>
+    <view class="modal-actions">
+      <button wx:if="{{_modal.showCancel}}" class="btn modal-btn-cancel" bindtap="onModalCancel">{{_modal.cancelText}}</button>
+      <button class="btn {{_modal.danger ? 'danger' : 'modal-btn-ok'}}" bindtap="onModalConfirm">{{_modal.confirmText}}</button>
+    </view>
+  </view>
+</view>

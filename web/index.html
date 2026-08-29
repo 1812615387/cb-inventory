@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>咖啡库存 · 管理后台</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://static.cloudbase.net/cloudbase-js-sdk/latest/cloudbase.full.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">☕ 咖啡库存 · 管理后台</div>
+    <div class="user">
+      <span id="userName">—</span>
+      <button id="changePwdBtn" class="link-btn">修改密码</button>
+      <button id="logoutBtn" class="link-btn">退出</button>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <button class="nav-btn active" data-tab="logs">出入库记录</button>
+    <button class="nav-btn" data-tab="stock">库存总览</button>
+    <button class="nav-btn" data-tab="alert">预警管理</button>
+    <button class="nav-btn" data-tab="recipe">配方成本</button>
+    <button class="nav-btn" data-tab="import">采购导入</button>
+  </nav>
+
+  <main>
+    <!-- 出入库记录 -->
+    <section id="tab-logs" class="tab">
+      <div class="filters">
+        <select id="fType">
+          <option value="">全部类型</option>
+          <option value="in">入库</option>
+          <option value="out">出库</option>
+        </select>
+        <select id="fStatus">
+          <option value="">全部状态</option>
+          <option value="normal">正常</option>
+          <option value="pending">待核对</option>
+          <option value="error">异常</option>
+        </select>
+        <input id="fSku" placeholder="原料关键字" />
+        <input id="fOperator" placeholder="操作人" />
+        <input id="fStart" type="date" />
+        <span>~</span>
+        <input id="fEnd" type="date" />
+        <button class="btn" id="btnQuery">查询</button>
+        <button class="btn ghost" id="btnExport">导出 CSV</button>
+      </div>
+      <div class="meta" id="logsMeta"></div>
+      <table>
+        <thead>
+          <tr><th>时间</th><th>类型</th><th>原料</th><th>数量</th><th>单价</th><th>金额</th><th>操作人</th><th>来源</th><th>状态</th></tr>
+        </thead>
+        <tbody id="logsBody"></tbody>
+      </table>
+      <div class="pager">
+        <button class="btn ghost" id="prevPage">上一页</button>
+        <span id="pageInfo">1 / 1</span>
+        <button class="btn ghost" id="nextPage">下一页</button>
+      </div>
+    </section>
+
+    <!-- 库存总览 -->
+    <section id="tab-stock" class="tab" style="display:none">
+      <div class="meta" id="stockMeta">实时库存快照（按原料汇总各批次）</div>
+      <table>
+        <thead>
+          <tr><th>原料</th><th>分类</th><th>当前库存</th><th>单位</th><th>安全库存</th><th>库存金额</th><th>状态</th></tr>
+        </thead>
+        <tbody id="stockBody"></tbody>
+      </table>
+    </section>
+
+    <!-- 预警管理 -->
+    <section id="tab-alert" class="tab" style="display:none">
+      <div class="subnav">
+        <button class="nav-btn active" data-atab="low">低库存</button>
+        <button class="nav-btn" data-atab="near">临期</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th>原料</th><th>类型</th><th>说明</th><th>状态</th><th>操作</th></tr>
+        </thead>
+        <tbody id="alertBody"></tbody>
+      </table>
+    </section>
+
+    <!-- 配方成本 -->
+    <section id="tab-recipe" class="tab" style="display:none">
+      <table>
+        <thead>
+          <tr><th>产品</th><th>分类</th><th>用料</th><th>单杯成本</th></tr>
+        </thead>
+        <tbody id="recipeBody"></tbody>
+      </table>
+    </section>
+
+    <!-- 采购导入 -->
+    <section id="tab-import" class="tab" style="display:none">
+      <div class="card">
+        <h3>采购单据导入</h3>
+        <p class="meta">支持 Excel/CSV 模板，或拍照/选图走腾讯云 OCR 识别（配置了模板 TEMPLATE_ID 走「智能结构化·按模板」更准，未配置则通用 OCR）。图片建议小于 2MB。需先在小程序「我的 → 初始化示例数据」使原料存在。</p>
+        <input type="file" id="importFile" accept=".xlsx,.xls,.csv,.png,.jpg,.jpeg" />
+        <div style="margin-top:12px; display:flex; gap:10px;">
+          <button class="btn" id="importBtn" disabled>解析并预览</button>
+          <button class="btn ghost" id="importConfirm" disabled>导入有效行</button>
+        </div>
+        <div class="meta" id="importMsg" style="margin-top:12px;"></div>
+        <div id="importList" style="margin-top:12px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 登录弹层 -->
+  <div id="loginMask" class="mask">
+    <div class="login-card">
+      <h2>后台登录</h2>
+      <p class="meta">请输入管理员账号</p>
+      <input id="username" placeholder="账号" />
+      <input id="password" type="password" placeholder="密码" />
+      <button id="loginBtn" class="btn block">登录</button>
+      <div id="loginErr" class="err"></div>
+      <p class="meta" style="margin-top:10px;">默认账号 admin / Admin@123，登录后请尽快修改密码。</p>
+    </div>
+  </div>
+
+  <!-- 修改密码弹层 -->
+  <div id="pwdMask" class="mask">
+    <div class="login-card">
+      <h2>修改密码</h2>
+      <input id="oldPwd" type="password" placeholder="原密码" />
+      <input id="newPwd" type="password" placeholder="新密码（≥6 位）" />
+      <input id="newPwd2" type="password" placeholder="确认新密码" />
+      <button id="pwdBtn" class="btn block">提交修改</button>
+      <div id="pwdErr" class="err"></div>
+      <button id="pwdClose" class="link-btn modal-close">取消</button>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

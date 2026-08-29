@@ -1,0 +1,139 @@
+/* 批量选择时给底部固定操作栏预留空间 */
+.page.selecting-pad { padding-bottom: calc(32rpx + 200rpx + env(safe-area-inset-bottom)); }
+
+/* 配方管理 - 横向卡片布局（与首页指标卡一致的卡片风格） */
+.recipe-grid { display: flex; flex-direction: column; gap: 16rpx; }
+.recipe-item {
+  display: flex; align-items: center; gap: 24rpx;
+  box-sizing: border-box; background: #FFFFFF; border-radius: 24rpx; padding: 32rpx;
+  box-shadow: 0 6rpx 24rpx rgba(61, 56, 51, 0.08), 0 2rpx 6rpx rgba(61, 56, 51, 0.04);
+  position: relative; overflow: hidden;
+}
+.recipe-item:active { opacity: 0.92; }
+
+.recipe-img-wrap { position: relative; width: 160rpx; height: 160rpx; flex-shrink: 0; border-radius: 20rpx; overflow: hidden; }
+.recipe-img { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 76rpx; }
+.recipe-img-img { width: 100%; height: 100%; display: block; }
+.recipe-cat { position: absolute; left: 8rpx; bottom: 8rpx; background: rgba(47, 93, 80, 0.85); color: #fff; font-size: 18rpx; padding: 4rpx 12rpx; border-radius: 999rpx; }
+
+.recipe-body { flex: 1; min-width: 0; }
+.recipe-name-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8rpx; margin-bottom: 8rpx; }
+.recipe-name { font-size: 30rpx; font-weight: 700; color: #3E3833; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 4rpx; }
+.recipe-cost-col { display: flex; flex-direction: column; align-items: flex-end; gap: 6rpx; flex-shrink: 0; }
+.cost-badge { flex-shrink: 0; font-size: 24rpx; font-weight: 700; color: #2F5D50; background: #ECEFEC; padding: 6rpx 16rpx; border-radius: 999rpx; }
+.recipe-margin { font-size: 22rpx; color: #C2695B; font-weight: 600; }
+.recipe-margin.dim { color: #A8A39C; font-weight: 400; }
+
+.recipe-ingredients { margin-bottom: 16rpx; }
+.ing-row { display: flex; align-items: center; gap: 8rpx; font-size: 24rpx; color: #6B6B66; margin-bottom: 4rpx; }
+.ing-dot { width: 12rpx; height: 12rpx; border-radius: 50%; flex-shrink: 0; }
+.ing-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ing-amount { font-weight: 600; color: #3E3833; }
+
+.recipe-action { display: flex; align-items: center; gap: 12rpx; margin-top: 4rpx; }
+.adjust-btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: auto; padding: 12rpx 28rpx; line-height: 1.4; background: #E3DED7; color: #2F5D50; border-radius: 16rpx; font-size: 24rpx; font-weight: 600; box-shadow: none; }
+.adjust-btn::after { border: none; }
+
+/* 多规格卡片展示 */
+.multi-spec-tag { flex-shrink: 0; font-size: 22rpx; color: #8A837B; background: #F4F3F0; padding: 6rpx 14rpx; border-radius: 999rpx; }
+.recipe-specs { margin-top: 8rpx; display: flex; flex-direction: column; gap: 16rpx; }
+.spec-row { background: #FAFAF8; border-radius: 16rpx; padding: 16rpx 18rpx; }
+.spec-head { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; margin-bottom: 8rpx; }
+.spec-name { font-size: 26rpx; font-weight: 700; color: #3E3833; flex-shrink: 0; }
+.spec-badges { display: flex; align-items: center; gap: 10rpx; flex-wrap: wrap; justify-content: flex-end; }
+.spec-cost { font-size: 22rpx; font-weight: 700; color: #2F5D50; background: #ECEFEC; padding: 4rpx 12rpx; border-radius: 999rpx; }
+.spec-margin { font-size: 22rpx; color: #C2695B; font-weight: 600; }
+.spec-margin.dim { color: #A8A39C; font-weight: 400; }
+.spec-ingredients { display: flex; flex-wrap: wrap; align-items: center; gap: 6rpx 16rpx; }
+.spec-ingredients .ing-row.inline { display: inline-flex; align-items: center; gap: 6rpx; font-size: 22rpx; color: #6B6B66; margin-bottom: 0; }
+.spec-ingredients .ing-row.inline .ing-name { max-width: 140rpx; }
+.ing-more { font-size: 20rpx; color: #A8A39C; background: #F0EFEC; padding: 2rpx 10rpx; border-radius: 999rpx; }
+
+.add-action { width: 56rpx; height: 56rpx; border-radius: 50%; background: #E3DED7; display: flex; align-items: center; justify-content: center; font-size: 40rpx; line-height: 1; }
+
+/* 多选勾选 */
+.recipe-check { flex-shrink: 0; }
+.check-circle { width: 48rpx; height: 48rpx; border-radius: 50%; border: 4rpx solid #DDD5CC; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 28rpx; color: #fff; background: #fff; }
+.check-circle.checked { background: #2F5D50; border-color: #2F5D50; }
+
+/* 批量工具条 + 底部操作栏 */
+.batch-bar { display: flex; align-items: center; justify-content: space-between; padding: 16rpx 4rpx; margin-bottom: 16rpx; }
+.batch-bar .bb-left { display: flex; align-items: center; gap: 24rpx; font-size: 26rpx; color: #1F1F1F; }
+.batch-bar .bb-link { color: #2F5D50; font-weight: 600; }
+.bottom-ops { position: fixed; left: 0; right: 0; bottom: calc(110rpx + env(safe-area-inset-bottom)); padding: 16rpx 32rpx calc(16rpx + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); -webkit-backdrop-filter: blur(24rpx); backdrop-filter: blur(24rpx); box-shadow: 0 -8rpx 32rpx rgba(61,56,51,0.08); z-index: 1000; display: flex; align-items: center; gap: 20rpx; }
+.bottom-ops .ops-info { flex: 1; min-width: 0; font-size: 26rpx; color: #6B6B66; }
+.bottom-ops .ops-info .ops-count { font-weight: 700; color: #1F1F1F; }
+.bottom-ops .btn { flex: 1; min-width: 0; margin: 0; padding: 20rpx 0; font-size: 28rpx; }
+.bottom-ops .btn.single { flex: 0 0 auto; padding: 20rpx 40rpx; }
+
+/* 批量改分类网格 */
+.cat-grid { display: flex; flex-wrap: wrap; gap: 16rpx; margin-bottom: 16rpx; }
+.cat-opt { padding: 16rpx 32rpx; background: #F4F3F0; border-radius: 16rpx; font-size: 28rpx; color: #3E3833; border: 2rpx solid transparent; }
+.cat-opt.active { background: #2F5D50; color: #fff; }
+
+/* ===== 主题跟随：配方页专属类隔离 ===== */
+.theme-minimal .recipe-item { background: #FFFFFF; }
+.theme-minimal .recipe-margin { color: #F57C00; }
+.theme-minimal .recipe-margin.dim { color: #616161; }
+.theme-minimal .recipe-cat { background: rgba(245,124,0,0.85); color: #fff; }
+.theme-minimal .cost-badge { color: #1565C0; background: #E3F0FF; }
+.theme-minimal .adjust-btn { background: #ECEFF1; color: #1565C0; }
+.theme-minimal .add-action { background: #ECEFF1; color: #1565C0; }
+.theme-minimal .recipe-check .check-circle { border-color: #E0E6EE; }
+.theme-minimal .recipe-check .check-circle.checked { background: #1565C0; border-color: #1565C0; }
+.theme-minimal .cat-opt { background: #F5F7FA; color: #212121; }
+.theme-minimal .cat-opt.active { background: #1565C0; color: #fff; }
+.theme-minimal .batch-bar .bb-link { color: #1565C0; }
+.theme-minimal .bottom-ops { background: #FFFFFF; }
+.theme-minimal .bottom-ops .ops-info { color: #616161; }
+.theme-minimal .bottom-ops .ops-info .ops-count { color: #212121; }
+.theme-minimal .multi-spec-tag { color: #616161; background: #F5F7FA; }
+.theme-minimal .spec-row { background: #F5F7FA; }
+.theme-minimal .spec-cost { color: #1565C0; background: #E3F0FF; }
+.theme-minimal .spec-margin { color: #F57C00; }
+.theme-minimal .spec-margin.dim { color: #616161; }
+.theme-minimal .ing-more { color: #616161; background: #ECEFF1; }
+
+.theme-tech .recipe-item { background: #1A1A2E; }
+.theme-tech .recipe-margin { color: #FF8A65; }
+.theme-tech .recipe-margin.dim { color: #B0BEC5; }
+.theme-tech .cost-badge { color: #4FC3F7; background: rgba(41,121,255,0.18); }
+.theme-tech .adjust-btn { background: rgba(41,121,255,0.12); color: #4FC3F7; }
+.theme-tech .add-action { background: rgba(41,121,255,0.12); color: #4FC3F7; }
+.theme-tech .recipe-check .check-circle { border-color: rgba(41,121,255,0.25); background: #1A1A2E; }
+.theme-tech .recipe-check .check-circle.checked { background: #1E5FDB; border-color: #1E5FDB; }
+.theme-tech .cat-opt { background: #232348; color: #FFFFFF; }
+.theme-tech .cat-opt.active { background: rgba(41,121,255,0.25); color: #4FC3F7; }
+.theme-tech .batch-bar .bb-link { color: #4FC3F7; }
+.theme-tech .bottom-ops { background: #1A1A2E; }
+.theme-tech .bottom-ops .ops-info { color: #9E9E9E; }
+.theme-tech .bottom-ops .ops-info .ops-count { color: #FFFFFF; }
+.theme-tech .multi-spec-tag { color: #B0BEC5; background: rgba(255,255,255,0.08); }
+.theme-tech .spec-row { background: #232348; }
+.theme-tech .spec-cost { color: #4FC3F7; background: rgba(41,121,255,0.18); }
+.theme-tech .spec-margin { color: #FF8A65; }
+.theme-tech .spec-margin.dim { color: #B0BEC5; }
+.theme-tech .ing-more { color: #9E9E9E; background: rgba(255,255,255,0.08); }
+
+/* —— 莫兰迪橙 —— */
+.theme-morandi .recipe-item { background: #FFFFFF; }
+.theme-morandi .recipe-margin { color: #C7A05A; }
+.theme-morandi .recipe-margin.dim { color: #8A837B; }
+.theme-morandi .recipe-cat { background: rgba(192,138,94,0.92); color: #fff; }
+.theme-morandi .cost-badge { color: #C08A5E; background: rgba(192,138,94,0.14); }
+.theme-morandi .adjust-btn { background: rgba(196,176,158,0.30); color: #C08A5E; }
+.theme-morandi .add-action { background: rgba(196,176,158,0.30); color: #C08A5E; }
+.theme-morandi .recipe-check .check-circle { border-color: rgba(196,176,158,0.45); }
+.theme-morandi .recipe-check .check-circle.checked { background: #C08A5E; border-color: #C08A5E; }
+.theme-morandi .cat-opt { background: rgba(196,176,158,0.30); color: #3E3833; }
+.theme-morandi .cat-opt.active { background: #C08A5E; color: #fff; }
+.theme-morandi .batch-bar .bb-link { color: #C08A5E; }
+.theme-morandi .bottom-ops { background: #FFFFFF; }
+.theme-morandi .bottom-ops .ops-info { color: #8A837B; }
+.theme-morandi .bottom-ops .ops-info .ops-count { color: #3E3833; }
+.theme-morandi .multi-spec-tag { color: #8A837B; background: rgba(196,176,158,0.20); }
+.theme-morandi .spec-row { background: rgba(196,176,158,0.15); }
+.theme-morandi .spec-cost { color: #C08A5E; background: rgba(192,138,94,0.14); }
+.theme-morandi .spec-margin { color: #C7A05A; }
+.theme-morandi .spec-margin.dim { color: #8A837B; }
+.theme-morandi .ing-more { color: #8A837B; background: rgba(196,176,158,0.25); }

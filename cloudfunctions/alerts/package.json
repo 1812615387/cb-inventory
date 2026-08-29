@@ -1,0 +1,9 @@
+{
+  "name": "alerts",
+  "version": "1.0.0",
+  "description": "预警列表与处理",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

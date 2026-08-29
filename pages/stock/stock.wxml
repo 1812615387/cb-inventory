@@ -1,0 +1,415 @@
+<view class="page stock-page mode-{{mode}} {{themeClass}}" style="background: {{pageBg}};">
+  <view class="appbar">
+    <view class="appbar-title">出入库管理</view>
+    <view class="appbar-right">
+      <picker wx:if="{{mode==='in' || mode==='out'}}" class="appbar-op" mode="selector" range="{{operatorOptions}}" value="{{operatorIndex}}" bindchange="onOperator">
+        <view class="op-value">{{operator}} <text class="arrow">›</text></view>
+      </picker>
+      <view wx:if="{{mode==='in'}}" class="appbar-action" bindtap="showNewSku">＋新建</view>
+    </view>
+  </view>
+
+  <!-- 切换 -->
+  <view class="segment">
+    <view class="seg-item {{mode==='in'?'active in':''}}" bindtap="switchMode" data-mode="in">入库</view>
+    <view class="seg-item {{mode==='out'?'active out':''}}" bindtap="switchMode" data-mode="out">出库</view>
+    <view class="seg-item {{mode==='count'?'active':''}}" bindtap="switchMode" data-mode="count">盘点</view>
+    <view class="seg-item {{mode==='history'?'active':''}}" bindtap="switchMode" data-mode="history">历史</view>
+  </view>
+
+  <!-- 搜索 + 分类（入库/出库） -->
+  <block wx:if="{{mode==='in' || mode==='out'}}">
+    <view class="search-bar">
+      <text class="search-ico">🔍</text>
+      <input type="text" class="search-input" value="{{keyword}}" placeholder="搜索商品名称或条码..." confirm-type="search" bindinput="onSearchInput" bindconfirm="onSearch"/>
+    </view>
+    <scroll-view scroll-x enable-flex class="pill-list" show-scrollbar="{{false}}">
+      <view wx:for="{{categories}}" wx:key="*this" class="pill {{categoryFilter===item?'active':''}}" bindtap="filterCategory" data-cat="{{item}}">{{item}}</view>
+      <view class="pill cat-manage-pill" bindtap="goCategory">＋ 分类管理</view>
+    </scroll-view>
+  </block>
+
+  <!-- 批量入库/出库 -->
+  <block wx:if="{{mode==='in' || mode==='out'}}">
+    <view wx:if="{{hasDisplayed}}" class="stock-list">
+      <view wx:for="{{displayedList}}" wx:key="_id" class="stock-card">
+        <view class="stock-check" bindtap="toggleSelect" data-id="{{item._id}}">
+          <view class="check-circle {{selected[item._id]?'checked':''}}">{{selected[item._id]?'✓':''}}</view>
+        </view>
+        <view class="thumb">
+          <image wx:if="{{item.imageUrl}}" class="thumb-img" src="{{item.imageUrl}}" mode="aspectFill"/>
+          <text wx:else class="thumb-char">{{item.initial || (item.emoji || '☕')}}</text>
+        </view>
+        <view class="stock-main">
+          <view class="stock-name-wrap">
+            <text class="stock-name">{{item.name}}</text>
+            <view class="stock-header-actions">
+              <view class="status-tag {{item.status}}">{{item.statusText}}</view>
+              <view class="stock-edit" catchtap="editSku" data-id="{{item._id}}">编辑</view>
+            </view>
+          </view>
+          <view class="stock-meta">
+            <view class="stock-meta-row">
+              <text class="stock-meta-pill">库存 {{item.quantity || 0}} {{item.unit || '件'}}</text>
+              <text wx:if="{{item.defaultSupplier}}" class="stock-meta-pill supplier">供货: {{item.defaultSupplier}}</text>
+            </view>
+            <view class="stock-meta-row">
+              <text wx:if="{{item.shelfLifeValue > 0}}" class="stock-meta-pill shelf">保质期 {{item.shelfLifeValue}}{{item.shelfLifeUnit || '天'}}</text>
+              <text wx:if="{{item.earliestExpiry}}" class="stock-meta-pill expiry">{{item.earliestExpiry}} 到期</text>
+              <text wx:if="{{item.baseAmount > 0}}" class="stock-meta-pill conv">1{{item.unit}}={{item.baseAmount}}{{item.baseUnit}}</text>
+            </view>
+          </view>
+          <view class="stock-action-row">
+            <view class="stepper">
+              <view class="stepper-btn {{!selected[item._id]?'disabled':''}}" bindtap="stepQty" data-id="{{item._id}}" data-delta="{{-1}}">−</view>
+              <input type="number" class="stepper-num" value="{{selected[item._id] || 0}}" data-id="{{item._id}}" bindinput="onQtyInput"/>
+              <view class="stepper-btn" bindtap="stepQty" data-id="{{item._id}}" data-delta="{{1}}">+</view>
+            </view>
+            <button class="btn card-confirm-sm {{item.changed?'confirm-on':''}} {{mode}}" disabled="{{!item.changed}}" bindtap="confirmCard" data-id="{{item._id}}">{{mode==='in'?'确认入库':'确认出库'}}</button>
+          </view>
+          <view wx:if="{{selected[item._id] && mode==='in'}}" class="exp-row">
+            <view class="exp-col">
+              <text class="exp-label">生产日期</text>
+              <picker mode="date" value="{{prodDateMap[item._id] || today}}" end="{{today}}" bindchange="onCardProdDate" data-id="{{item._id}}">
+                <view class="picker-box sm">{{prodDateMap[item._id] || today}}</view>
+              </picker>
+            </view>
+            <view class="exp-col">
+              <text class="exp-label">保质期</text>
+              <view class="shelf-input-wrap">
+                <input type="digit" class="shelf-input" value="{{shelfValueMap[item._id]}}" placeholder="0" data-id="{{item._id}}" bindinput="onCardShelfValue"/>
+                <picker mode="selector" range="{{shelfUnits}}" value="{{shelfUnitMap[item._id]==='天'?1:0}}" bindchange="onCardShelfUnit" data-id="{{item._id}}">
+                  <view class="shelf-unit">{{shelfUnitMap[item._id] || '月'}}</view>
+                </picker>
+              </view>
+            </view>
+            <view class="exp-col">
+              <text class="exp-label">到期日</text>
+              <text class="exp-value">{{expiryMap[item._id] || '自动'}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty">
+      <view class="empty-emoji">📦</view>
+      <view class="empty-text">暂无匹配商品</view>
+    </view>
+    <view class="select-hint">
+      <text>已选择 {{selectedCount}} 件商品</text>
+      <text wx:if="{{mode==='in'}}" class="hint-link">单价默认取参考单价，批次自动生成</text>
+    </view>
+  </block>
+
+  <!-- 盘点 -->
+  <block wx:if="{{mode==='count'}}">
+    <view class="count-tip">输入实际盘点数量，提交后库存将自动替换为盘点值（最大 10 万）</view>
+    <view wx:if="{{countList.length>0}}" class="count-list">
+      <view wx:for="{{countList}}" wx:key="_id" class="count-card">
+        <view class="count-main">
+          <view class="count-name">{{item.name}}</view>
+          <view class="count-meta">当前 {{item.quantity || 0}} {{item.unit}}</view>
+          <button class="btn card-confirm count {{item.changed?'confirm-on':''}}" disabled="{{!item.changed}}" bindtap="confirmCountCard" data-idx="{{index}}">确认盘点</button>
+        </view>
+        <view class="count-input-wrap">
+          <input type="number" class="count-input" maxlength="6" value="{{item.countValue}}" data-idx="{{index}}" bindinput="onCountInput" bindblur="onCountBlur"/>
+          <text class="count-unit">{{item.unit}}</text>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty">
+      <view class="empty-emoji">📋</view>
+      <view class="empty-text">暂无原料，请先添加</view>
+    </view>
+  </block>
+
+  <!-- 历史记录 -->
+  <block wx:if="{{mode==='history'}}">
+    <view class="history-toolbar">
+      <text class="history-count">共 {{historyList.length}} 条</text>
+      <view class="clear-btn" bindtap="showClearSheet">清除记录</view>
+    </view>
+    <view wx:if="{{historyLoading}}" class="empty"><view class="empty-text">加载中…</view></view>
+    <view wx:elif="{{hasHistory}}" class="history-list">
+      <view wx:for="{{historyList}}" wx:key="_id" class="history-item">
+        <view class="history-dot {{item.type==='in'?'in':'out'}}"></view>
+        <view class="history-main">
+          <view class="history-row">
+            <text class="history-name">{{item.skuName}}</text>
+            <text class="history-qty {{item.type==='in'?'success':'primary'}}">{{item.type==='in'?'+':'-'}}{{item.quantity}} {{item.unit || '件'}}</text>
+          </view>
+          <view class="history-meta">
+            <text wx:if="{{item.source==='盘点'}}" class="history-tag count">盘点</text>
+            <text>{{item.operator || '店员'}} · {{item.source || '手动'}} · {{item.timeStr}}</text>
+          </view>
+        </view>
+        <view class="history-actions">
+          <text wx:if="{{item.status==='undone'}}" class="undone-tag">已撤销</text>
+          <view wx:else class="undo-btn" bindtap="undo" data-id="{{item._id}}">撤销</view>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty">
+      <view class="empty-emoji">📋</view>
+      <view class="empty-text">暂无出入库记录</view>
+    </view>
+  </block>
+
+<!-- 底部确认栏 -->
+<view wx:if="{{mode==='in' || mode==='out'}}" class="bottom-bar">
+  <view class="bar-info">
+    <text class="bar-count">已选 {{selectedCount}} 件</text>
+    <text class="bar-total">共 {{selectedQty}} {{mode==='in'?'入库':'出库'}}</text>
+  </view>
+  <button class="btn ghost submit-btn" bindtap="cancelSelection">取消</button>
+  <button class="btn primary submit-btn" bindtap="submitBatch" disabled="{{submitting || selectedCount===0}}">
+    {{submitting ? '提交中…' : submitText}}
+  </button>
+</view>
+
+<view wx:if="{{mode==='count'}}" class="bottom-bar">
+  <button class="btn ghost submit-btn" bindtap="exitCount">取消</button>
+  <button class="btn primary submit-btn" bindtap="submitCount" disabled="{{submitting}}">
+    {{submitting ? '保存中…' : '保存盘点'}}
+  </button>
+</view>
+
+<!-- 新建入库弹层 -->
+<view wx:if="{{newSkuSheet}}" class="mask mask-tabbar {{themeClass}}" catchtouchmove="noop">
+  <view class="sheet" catchtouchmove="noop">
+    <view class="sheet-title">新建入库</view>
+    <view class="sheet-close" bindtap="hideNewSku">×</view>
+    <view class="sheet-body">
+      <view class="field-row name-img-row">
+        <view class="field name-field">
+          <view class="field-label">名称</view>
+          <input type="text" class="field-input" adjust-position="{{false}}" value="{{newSkuName}}" placeholder="如：巴西咖啡豆" bindinput="onNewName"/>
+        </view>
+        <view class="img-upload">
+          <view wx:if="{{newSkuImagePath || newSkuImageFileID}}" class="img-preview" bindtap="onChooseImage" data-target="new">
+            <image class="img-thumb" src="{{newSkuImagePath || newSkuImageFileID}}" mode="aspectFill"/>
+            <view class="img-del" catchtap="removeImage" data-target="new">×</view>
+          </view>
+          <view wx:else class="img-add" bindtap="onChooseImage" data-target="new">
+            <text class="img-add-ico">＋</text>
+            <text class="img-add-txt">上传</text>
+          </view>
+        </view>
+      </view>
+      <view class="field-row">
+        <view class="field">
+          <view class="field-label">分类</view>
+          <picker mode="selector" range="{{categories}}" value="{{newSkuCatIdx}}" bindchange="onNewCat">
+            <view class="picker-box">{{categories[newSkuCatIdx]}}</view>
+          </picker>
+        </view>
+        <view class="field">
+          <view class="field-label">规格/单位</view>
+          <picker mode="selector" range="{{unitOptions}}" value="{{newSkuUnitIdx}}" bindchange="onNewUnit">
+            <view class="picker-box">{{unitOptions[newSkuUnitIdx]}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="field-row">
+        <view class="field">
+          <view class="field-label">数量</view>
+          <input type="digit" class="field-input" adjust-position="{{false}}" value="{{newSkuQty}}" placeholder="入库数量" bindinput="onNewQty"/>
+        </view>
+        <view class="field">
+          <view class="field-label">安全库存</view>
+          <input type="digit" class="field-input" adjust-position="{{false}}" value="{{newSkuSafety}}" placeholder="0" bindinput="onNewSafety"/>
+        </view>
+      </view>
+      <view class="field-row">
+        <view class="field">
+          <view class="field-label">参考单价</view>
+          <input type="digit" class="field-input" adjust-position="{{false}}" value="{{newSkuPrice}}" placeholder="0.00（选填）" bindinput="onNewPrice"/>
+        </view>
+        <view class="field">
+          <view class="field-label">供货商</view>
+          <view class="picker-row">
+            <picker mode="selector" range="{{suppliers}}" value="{{newSkuSupplierIdx}}" bindchange="onNewSupplier">
+              <view class="picker-box">{{suppliers[newSkuSupplierIdx] || '选择供货商'}}</view>
+            </picker>
+            <view class="picker-extra" bindtap="showSupplierSheet">＋新建</view>
+          </view>
+        </view>
+      </view>
+      <view class="field-row">
+        <view class="field">
+          <view class="field-label">基准单位</view>
+          <picker mode="selector" range="{{baseUnits}}" value="{{baseUnits.indexOf(newSkuBaseUnit)}}" bindchange="onNewBaseUnit">
+            <view class="picker-box">{{newSkuBaseUnit || 'g'}}</view>
+          </picker>
+        </view>
+        <view class="field">
+          <view class="field-label">每单位含量（{{unitOptions[newSkuUnitIdx]}} = ? {{newSkuBaseUnit || 'g'}}）</view>
+          <input type="digit" class="field-input" adjust-position="{{false}}" value="{{newSkuBaseAmount}}" placeholder="如 2500" bindinput="onNewBaseAmount"/>
+        </view>
+      </view>
+      <view class="field-row">
+        <view class="field">
+          <view class="field-label">生产日期</view>
+          <picker mode="date" value="{{newSkuProdDate}}" end="{{today}}" bindchange="onNewProdDate">
+            <view class="picker-box">{{newSkuProdDate || '今天'}}</view>
+          </picker>
+        </view>
+        <view class="field">
+          <view class="field-label">保质期</view>
+          <view class="picker-row">
+            <input type="digit" class="field-input shelf-input" adjust-position="{{false}}" value="{{newSkuShelfValue}}" placeholder="如 12" bindinput="onNewShelfValue"/>
+            <picker mode="selector" range="{{shelfUnits}}" value="{{newSkuShelfUnit==='天'?1:0}}" bindchange="onNewShelfUnit">
+              <view class="picker-box shelf-unit">{{newSkuShelfUnit}}</view>
+            </picker>
+          </view>
+        </view>
+      </view>
+      <view class="field">
+        <view class="field-label">到期日（自动计算）</view>
+        <text class="exp-value lg">{{newSkuExpiry || '填写保质期后自动计算'}}</text>
+      </view>
+    </view>
+    <view class="sheet-footer">
+      <button class="btn primary block" bindtap="saveNewSkuIn" disabled="{{newSkuSaving}}">{{newSkuSaving?'入库中…':'确认入库'}}</button>
+      <button class="btn ghost block mt" bindtap="hideNewSku">取消</button>
+    </view>
+  </view>
+</view>
+
+<!-- 新建供货商弹层 -->
+<view wx:if="{{supplierSheet}}" class="mask mask-tabbar {{themeClass}}" catchtouchmove="noop">
+  <view class="sheet" catchtouchmove="noop">
+    <view class="sheet-title">新建供货商</view>
+    <view class="sheet-close" bindtap="hideSupplierSheet">×</view>
+    <view class="sheet-body">
+      <input type="text" class="field-input" adjust-position="{{false}}" value="{{newSupplierName}}" placeholder="如：淘宝丨红琪" bindinput="onNewSupplierName"/>
+    </view>
+    <view class="sheet-footer">
+      <button class="btn primary block mt" bindtap="saveSupplier" disabled="{{!canAddSupplier || supplierSaving}}">{{supplierSaving ? '保存中…' : '保存'}}</button>
+      <button class="btn ghost block mt" bindtap="hideSupplierSheet" disabled="{{supplierSaving}}">取消</button>
+    </view>
+  </view>
+</view>
+
+<!-- 清除记录弹层 -->
+<view wx:if="{{clearSheet}}" class="mask mask-tabbar {{themeClass}}" catchtouchmove="noop">
+  <view class="sheet" catchtouchmove="noop">
+    <view class="sheet-title">清除出入库记录</view>
+    <view class="sheet-close" bindtap="hideClearSheet">×</view>
+    <view class="sheet-body">
+      <view class="clear-tip">仅清除历史记录，不影响当前库存</view>
+      <button class="btn danger block" bindtap="clearAll">清除全部记录</button>
+      <view class="clear-range">
+        <view class="field-label">自定义时间段</view>
+        <picker mode="date" value="{{clearStart}}" bindchange="onClearStart">
+          <view class="picker-box">{{clearStart || '开始日期'}}</view>
+        </picker>
+        <picker mode="date" value="{{clearEnd}}" bindchange="onClearEnd">
+          <view class="picker-box">{{clearEnd || '结束日期'}}</view>
+        </picker>
+      </view>
+    </view>
+    <view class="sheet-footer">
+      <button class="btn primary block mt" bindtap="clearRange" disabled="{{!clearStart || !clearEnd}}">清除所选时间段</button>
+      <button class="btn ghost block mt" bindtap="hideClearSheet">取消</button>
+    </view>
+  </view>
+</view>
+
+<!-- 编辑 SKU 弹层 -->
+<view wx:if="{{editSheet}}" class="mask mask-tabbar {{themeClass}}" catchtouchmove="noop">
+  <view class="sheet" catchtouchmove="noop">
+    <view class="sheet-title">编辑原料</view>
+    <view class="sheet-close" bindtap="hideEditSheet">×</view>
+    <view class="sheet-body">
+      <view class="field-row name-img-row">
+        <view class="field name-field">
+          <view class="field-label">名称</view>
+          <input type="text" class="field-input" adjust-position="{{false}}" value="{{editName}}" placeholder="原料名称" bindinput="onEditName"/>
+        </view>
+        <view class="img-upload">
+          <view wx:if="{{editImagePath || editImageFileID}}" class="img-preview" bindtap="onChooseImage" data-target="edit">
+            <image class="img-thumb" src="{{editImagePath || editImageFileID}}" mode="aspectFill"/>
+            <view class="img-del" catchtap="removeImage" data-target="edit">×</view>
+          </view>
+          <view wx:else class="img-add" bindtap="onChooseImage" data-target="edit">
+            <text class="img-add-ico">＋</text>
+            <text class="img-add-txt">上传</text>
+          </view>
+        </view>
+      </view>
+      <view class="field-row">
+        <view class="field">
+          <view class="field-label">分类</view>
+          <picker mode="selector" range="{{editCategories}}" value="{{editCatIdx}}" bindchange="onEditCat">
+            <view class="picker-box">{{editCategories[editCatIdx]}}</view>
+          </picker>
+        </view>
+        <view class="field">
+          <view class="field-label">规格/单位</view>
+          <picker mode="selector" range="{{unitOptions}}" value="{{editUnitIdx}}" bindchange="onEditUnit">
+            <view class="picker-box">{{unitOptions[editUnitIdx]}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="field-row">
+        <view class="field">
+          <view class="field-label">参考单价</view>
+          <input type="digit" class="field-input" adjust-position="{{false}}" value="{{editPrice}}" placeholder="0.00" bindinput="onEditPrice"/>
+        </view>
+        <view class="field">
+          <view class="field-label">默认供货商</view>
+          <view class="picker-row">
+            <view class="picker-box" bindtap="showEditSupplier">{{suppliers[editSupplierIdx] || '选择供货商'}}</view>
+            <view class="picker-extra" bindtap="showSupplierSheet">＋新建</view>
+          </view>
+        </view>
+      </view>
+      <view class="field-row">
+        <view class="field">
+          <view class="field-label">基准单位</view>
+          <picker mode="selector" range="{{baseUnits}}" value="{{baseUnits.indexOf(editBaseUnit)}}" bindchange="onEditBaseUnit">
+            <view class="picker-box">{{editBaseUnit || 'g'}}</view>
+          </picker>
+        </view>
+        <view class="field">
+          <view class="field-label">每单位含量（{{unitOptions[editUnitIdx]}} = ? {{editBaseUnit || 'g'}}）</view>
+          <input type="digit" class="field-input" adjust-position="{{false}}" value="{{editBaseAmount}}" placeholder="如 2500" bindinput="onEditBaseAmount"/>
+        </view>
+      </view>
+      <view class="field">
+        <view class="field-label">保质期</view>
+        <view class="picker-row">
+          <input type="digit" class="field-input shelf-input" adjust-position="{{false}}" value="{{editShelfValue}}" placeholder="如 12" bindinput="onEditShelfValue"/>
+          <picker mode="selector" range="{{shelfUnits}}" value="{{editShelfUnit==='天'?1:0}}" bindchange="onEditShelfUnit">
+            <view class="picker-box shelf-unit">{{editShelfUnit}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="field">
+        <view class="field-label">备注</view>
+        <input type="text" class="field-input" adjust-position="{{false}}" value="{{editRemark}}" placeholder="可选，如批次/产地" bindinput="onEditRemark"/>
+      </view>
+    </view>
+    <view class="sheet-footer">
+      <button class="btn primary block" bindtap="saveEdit" disabled="{{submitting}}">{{submitting?'保存中…':'保存'}}</button>
+      <view class="sheet-actions">
+        <button class="btn ghost block" bindtap="hideEditSheet">取消</button>
+        <button class="btn danger block" bindtap="removeEdit">删除</button>
+      </view>
+    </view>
+  </view>
+</view>
+</view>
+
+<!-- 全局自绘确认弹窗 -->
+<view wx:if="{{_modal.show}}" class="modal-mask {{_modal.themeClass}}" catchtouchmove="onModalNoop">
+  <view class="modal-box" catchtouchmove="onModalNoop">
+    <view class="modal-title">{{_modal.title}}</view>
+    <view class="modal-content">{{_modal.content}}</view>
+    <view class="modal-actions">
+      <button wx:if="{{_modal.showCancel}}" class="btn modal-btn-cancel" bindtap="onModalCancel">{{_modal.cancelText}}</button>
+      <button class="btn {{_modal.danger ? 'danger' : 'modal-btn-ok'}}" bindtap="onModalConfirm">{{_modal.confirmText}}</button>
+    </view>
+  </view>
+</view>

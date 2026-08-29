@@ -1,0 +1,56 @@
+/* 我的页：莫兰迪雾绿资料卡 + 菜单 */
+.mine { padding-bottom: calc(32rpx + env(safe-area-inset-bottom)); }
+
+.profile-card {
+  background: linear-gradient(135deg, #2F5D50 0%, #9A8A82 100%);
+  border-radius: 24rpx; padding: 28rpx 32rpx 32rpx 24rpx; margin-bottom: 32rpx;
+  box-shadow: 0 12rpx 36rpx rgba(61, 56, 51, 0.10), 0 4rpx 10rpx rgba(61, 56, 51, 0.06);
+  color: #fff; position: relative; overflow: hidden;
+}
+.profile-card::after { content: '☕'; position: absolute; right: -30rpx; bottom: -40rpx; font-size: 220rpx; opacity: 0.08; }
+.profile-top { display: flex; align-items: center; gap: 28rpx; margin-bottom: 32rpx; position: relative; z-index: 1; }
+.avatar-img { width: 150rpx; height: 150rpx; border-radius: 50%; overflow: hidden; border: 3rpx solid rgba(255,255,255,0.5); flex-shrink: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 76rpx; background: rgba(255,255,255,0.18); margin-left: -4rpx; }
+.avatar-img .avatar-img-pic { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.profile-text { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; text-align: left; }
+.profile-name { font-size: 42rpx; font-weight: 700; text-align: left; }
+.profile-role { font-size: 24rpx; opacity: 0.85; margin-top: 4rpx; text-align: left; }
+.store-tag { display: inline-flex; align-self: flex-start; margin-top: 8rpx; background: rgba(255,255,255,0.2); padding: 4rpx 16rpx; border-radius: 999rpx; font-size: 20rpx; text-align: left; }
+.profile-stats { display: flex; position: relative; z-index: 1; }
+.stat-cell { flex: 1; text-align: center; color: #fff; }
+.stat-cell .stat-num { font-size: 48rpx; font-weight: 800; color: #fff; }
+.stat-cell .stat-label { font-size: 28rpx; color: rgba(255, 255, 255, 0.95); font-weight: 500; margin-top: 6rpx; letter-spacing: 1rpx; }
+
+.setting-card { margin-bottom: 32rpx; }
+.input-row { display: flex; align-items: center; justify-content: space-between; padding: 20rpx 0; border-bottom: 1rpx solid rgba(230, 228, 223, 0.35); }
+.input-row:last-of-type { border-bottom: none; }
+.input-label { font-size: 28rpx; color: #1F1F1F; font-weight: 600; }
+.input-wrap { display: flex; align-items: center; gap: 8rpx; background: #F5F2EE; border-radius: 12rpx; padding: 10rpx 18rpx; }
+.num-input { width: 80rpx; text-align: right; font-size: 30rpx; color: #2F5D50; font-weight: 700; caret-color: #2F5D50; }
+.input-unit { font-size: 26rpx; color: #6B6B66; }
+.setting-hint { font-size: 24rpx; color: #6B6B66; margin-top: 16rpx; }
+
+.menu-list { background: #FFFFFF; border-radius: 24rpx; border: 1rpx solid rgba(230, 228, 223, 0.35); box-shadow: 0 12rpx 36rpx rgba(61, 56, 51, 0.10), 0 4rpx 10rpx rgba(61, 56, 51, 0.06); margin-bottom: 32rpx; }
+.menu-item { display: flex; align-items: center; gap: 16rpx; padding: 32rpx; border-bottom: 1rpx solid #DED5CC; }
+.menu-item:last-child { border-bottom: none; }
+.menu-item:active { background: rgba(227, 222, 215, 0.4); }
+.menu-icon { font-size: 40rpx; width: 60rpx; text-align: center; flex-shrink: 0; }
+.menu-text-wrap { flex: 1; min-width: 0; }
+.menu-title { display: block; font-size: 28rpx; color: #3E3833; font-weight: 600; }
+.menu-desc { display: block; font-size: 20rpx; color: #A8A39C; margin-top: 2rpx; }
+.menu-arrow { color: #A8A39C; font-size: 32rpx; font-weight: 700; }
+.notify-item .notify-switch { transform: scale(0.85); }
+
+.logout-btn { width: 60%; margin: 8rpx auto 32rpx; display: flex; align-items: center; justify-content: center; background: #fff; color: #B23B2E; border: 2rpx solid #F4E4E4; box-shadow: 0 6rpx 24rpx rgba(61, 56, 51, 0.08), 0 2rpx 6rpx rgba(61, 56, 51, 0.04); }
+.logout-center { width: 60%; margin: 8rpx auto 32rpx; }
+.logout-btn:active { box-shadow: 0 2rpx 8rpx rgba(61, 56, 51, 0.08), 0 1rpx 3rpx rgba(61, 56, 51, 0.04); transform: translateY(2rpx); }
+.logout-btn::after { border: none; }
+.footer { text-align: center; font-size: 24rpx; color: #A8A39C; padding-bottom: 32rpx; }
+
+/* ===== 莫兰迪橙主题跟随 ===== */
+.theme-morandi .profile-card { background: linear-gradient(135deg, #C08A5E 0%, #A9744B 100%); box-shadow: 0 12rpx 36rpx rgba(192,138,94,0.18), 0 4rpx 10rpx rgba(192,138,94,0.10); }
+.theme-morandi .profile-card::after { color: rgba(255,255,255,0.12); }
+.theme-morandi .input-label { color: #3E3833; }
+.theme-morandi .input-wrap { background: #FFFFFF; }
+.theme-morandi .num-input { color: #C08A5E; caret-color: #C08A5E; }
+.theme-morandi .input-unit { color: #8A837B; }
+.theme-morandi .setting-hint { color: #8A837B; }

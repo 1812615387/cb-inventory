@@ -1,0 +1,9 @@
+{
+  "name": "sku",
+  "version": "1.0.0",
+  "description": "原料 SKU CRUD",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

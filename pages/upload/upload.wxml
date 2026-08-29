@@ -1,0 +1,137 @@
+<view class="page page-pb {{themeClass}}">
+  <view class="appbar">
+    <view class="appbar-title">上传采购单据</view>
+  </view>
+
+  <view class="segment">
+    <view class="seg-item {{mode==='single'?'active':''}}" bindtap="switchMode" data-mode="single">单笔录入</view>
+    <view class="seg-item {{mode==='batch'?'active':''}}" bindtap="switchMode" data-mode="batch">批量导入</view>
+  </view>
+
+  <!-- 单笔录入 -->
+  <block wx:if="{{mode==='single'}}">
+    <view class="card">
+      <view class="card-title">单据信息</view>
+      <view class="field">
+        <view class="field-label">原料</view>
+        <picker mode="selector" range="{{skuList}}" range-key="name" value="{{skuIndex}}" bindchange="onSkuChange">
+        <view class="picker-box {{hasSkuList?'':'placeholder'}}">
+          {{hasSkuList ? skuList[skuIndex].name : '暂无原料，请先添加'}}
+        </view>
+        </picker>
+      </view>
+      <view class="field" wx:if="{{currentUnit}}">
+        <view class="field-label">当前库存</view>
+        <view class="stock-badge">
+          <text class="stock-num">{{skuList[skuIndex].quantity || 0}}</text>
+          <text class="stock-unit">{{currentUnit}}</text>
+        </view>
+      </view>
+      <view class="field">
+        <view class="field-label">入库数量</view>
+        <input type="digit" class="field-input" adjust-position="{{false}}" value="{{quantity}}" placeholder="输入数量" bindinput="onQty"/>
+      </view>
+      <view class="field">
+        <view class="field-label">单价（元 / {{currentUnit || '件'}}）</view>
+        <input type="digit" class="field-input" adjust-position="{{false}}" value="{{unitPrice}}" placeholder="输入单价" bindinput="onPrice"/>
+      </view>
+      <view class="field">
+        <view class="field-label">单据照片（可选）</view>
+        <view wx:if="{{!imagePath}}" class="image-picker" bindtap="chooseImage">
+          <text class="image-picker-ico">📷</text>
+          <text class="image-picker-txt">点击拍照或选择图片</text>
+        </view>
+        <image wx:else class="receipt-img" src="{{imagePath}}" mode="aspectFill" bindtap="chooseImage"/>
+      </view>
+    </view>
+    <button class="btn primary block" bindtap="submitSingle" disabled="{{submitting}}">
+      {{submitting ? '提交中…' : '确认入库'}}
+    </button>
+  </block>
+
+  <!-- 批量导入 -->
+  <block wx:if="{{mode==='batch'}}">
+    <view class="card upload-card">
+      <view wx:if="{{!fileName}}" class="upload-zone" bindtap="chooseFile">
+        <text class="upload-ico">📁</text>
+        <view class="upload-title">选择 Excel / CSV / 图片</view>
+        <view class="upload-hint">支持 .xlsx .xls .csv .png .jpg .jpeg</view>
+      </view>
+      <view wx:else class="upload-file">
+        <view class="file-info">
+          <text class="file-name">{{fileName}}</text>
+          <text class="file-status" wx:if="{{parsing}}">解析中…</text>
+          <text class="file-status success" wx:elif="{{parsed}}">已解析 {{validCount}}/{{rowsCount}} 行</text>
+        </view>
+        <view class="file-remove" bindtap="removeFile">×</view>
+      </view>
+      <view wx:if="{{ocrNote}}" class="ocr-note">{{ocrNote}}</view>
+    </view>
+
+    <view wx:if="{{parsed && rowsCount>0}}" class="card">
+      <view class="card-title-row">
+        <view class="card-title">解析结果</view>
+        <view class="card-sub">{{importMsg}}</view>
+      </view>
+      <view wx:for="{{rows}}" wx:key="index" class="row-card {{item.valid?'':'invalid'}} {{item.imported?'imported':''}}">
+        <view class="row-header">
+          <view class="row-name">{{item.skuName || '未识别'}}</view>
+          <view wx:if="{{item.valid}}" class="row-tag tag green">{{item.imported?'已导入':'可导入'}}</view>
+          <view wx:else class="row-tag tag red">待建原料</view>
+        </view>
+        <view class="row-body">
+          <text>{{item.quantity || 0}} {{item.unit || currentUnit || '件'}}</text>
+          <text wx:if="{{item.unitPrice}}">· ¥{{item.unitPrice}}</text>
+          <text wx:if="{{item.batchNo}}">· 批次 {{item.batchNo}}</text>
+        </view>
+        <view wx:if="{{!item.valid && !item.imported}}" class="row-action">
+          <button class="btn accent" bindtap="openCreateSku" data-idx="{{index}}">新建原料并入库</button>
+        </view>
+        <view wx:if="{{item.reason}}" class="row-reason">{{item.reason}}</view>
+      </view>
+      <button wx:if="{{validCount>0}}" class="btn primary block mt" bindtap="importBatch" disabled="{{importing}}">
+        {{importing ? '导入中…' : '一键导入 ' + validCount + ' 行'}}
+      </button>
+    </view>
+  </block>
+</view>
+
+<!-- 新建原料弹层 -->
+<view wx:if="{{newSkuSheet}}" class="mask {{themeClass}}" catchtouchmove="noop">
+  <view class="sheet" catchtouchmove="noop" >
+    <view class="sheet-title">新建原料并入库</view>
+    <view class="sheet-close" bindtap="hideNewSku">×</view>
+    <view class="sheet-body">
+      <view class="field">
+        <view class="field-label">名称</view>
+        <input type="text" class="field-input" adjust-position="{{false}}" value="{{newSkuName}}" placeholder="原料名称" disabled/>
+      </view>
+      <view class="field">
+        <view class="field-label">分类</view>
+        <picker mode="selector" range="{{skuCategories}}" value="{{newSkuCategoryIndex}}" bindchange="onNewSkuCategory">
+          <view class="picker-box">{{skuCategories[newSkuCategoryIndex] || '请选择'}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <view class="field-label">单位</view>
+        <picker mode="selector" range="{{unitOptions}}" value="{{newSkuUnitIndex}}" bindchange="onNewSkuUnit">
+          <view class="picker-box">{{newSkuUnit}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <view class="field-label">单价</view>
+        <input type="digit" class="field-input" adjust-position="{{false}}" value="{{newSkuPrice}}" placeholder="0.00" bindinput="onNewSkuPrice"/>
+      </view>
+      <view class="field">
+        <view class="field-label">安全库存</view>
+        <input type="digit" class="field-input" adjust-position="{{false}}" value="{{newSkuSafety}}" placeholder="0" bindinput="onNewSkuSafety"/>
+      </view>
+    </view>
+    <view class="sheet-footer">
+      <button class="btn primary block" bindtap="confirmCreateSku" disabled="{{newSkuSaving}}">
+        {{newSkuSaving ? '保存中…' : '确认新建并入库'}}
+      </button>
+      <button class="btn ghost block mt" bindtap="hideNewSku">取消</button>
+    </view>
+  </view>
+</view>

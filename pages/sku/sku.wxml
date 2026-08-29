@@ -1,0 +1,243 @@
+<view class="page page-pb {{selecting?'selecting-pad':''}} {{themeClass}}">
+  <view class="appbar">
+    <view class="appbar-title">原料管理</view>
+    <view class="appbar-action" bindtap="showAdd">新增</view>
+  </view>
+
+  <!-- 批量工具条 -->
+  <view class="batch-bar">
+    <view class="bb-left">
+      <view class="bb-link" bindtap="enterSelect">{{selecting ? '完成' : '批量管理'}}</view>
+      <view wx:if="{{!selecting}}" class="bb-link" bindtap="showBatchAdd">批量添加</view>
+      <text wx:if="{{selecting}}">已选 {{selectedCount}} 项</text>
+    </view>
+    <view wx:if="{{selecting}}" class="bb-link" bindtap="selectAll">{{allSelected ? '取消全选' : '全选'}}</view>
+  </view>
+
+  <scroll-view wx:if="{{categories.length}}" scroll-x enable-flex class="cat-pills" show-scrollbar="{{false}}">
+    <view class="pill {{categoryFilter==='全部'?'active':''}}" bindtap="filterCategory" data-cat="全部">全部</view>
+    <view wx:for="{{categories}}" wx:key="*this" class="pill {{categoryFilter===item?'active':''}}" bindtap="filterCategory" data-cat="{{item}}">{{item}}</view>
+    <view class="pill cat-manage-pill" bindtap="goCategory">＋ 分类管理</view>
+  </scroll-view>
+
+  <view wx:if="{{loading}}" class="empty"><view class="empty-text">加载中…</view></view>
+
+  <block wx:elif="{{hasList}}">
+    <view wx:for="{{displayedList}}" wx:key="_id" class="sku-card {{selecting?'sel-mode':''}}" bindtap="{{selecting?'toggleSelect':'showEdit'}}" data-id="{{item._id}}">
+      <view wx:if="{{selecting}}" class="sku-check" catchtap="toggleSelect" data-id="{{item._id}}">
+        <view class="check-circle {{selected[item._id]?'checked':''}}">{{selected[item._id]?'✓':''}}</view>
+      </view>
+      <view class="sku-main">
+        <view class="sku-header">
+          <view class="sku-name">{{item.name}}</view>
+          <view class="tag caramel" wx:if="{{item.category}}">{{item.category}}</view>
+        </view>
+        <view class="sku-meta">
+          <text wx:if="{{item.defaultSupplier}}">{{item.defaultSupplier}}</text>
+          <text class="sku-meta-sep" wx:if="{{item.defaultSupplier}}">·</text>
+          <text class="sku-stock">库存 {{item.quantity || 0}} {{item.unit || '件'}}</text>
+          <text class="sku-meta-sep">·</text>
+          <text class="sku-safe-inline" wx:if="{{item.safetyStock}}">安全库存 {{item.safetyStock}}{{item.unit}}</text>
+          <text wx:else class="sku-safe-inline sku-empty">安全库存 —</text>
+        </view>
+        <view class="sku-bottom">
+          <view class="sku-col sku-col-left">
+            <text class="sku-price" wx:if="{{item.price}}">¥{{item.price}}/{{item.unit}}</text>
+            <text wx:else class="sku-price sku-empty">—</text>
+            <text class="sku-conv" wx:if="{{item.baseAmount > 0}}">1{{item.unit}} = {{item.baseAmount}}{{item.baseUnit}}</text>
+          </view>
+          <view class="sku-col sku-col-right">
+            <text class="sku-shelf" wx:if="{{item.shelfLifeValue > 0}}">保质期 {{item.shelfLifeValue}}{{item.shelfLifeUnit || '天'}}</text>
+            <text wx:else class="sku-shelf sku-empty">保质期 —</text>
+            <text class="sku-expiry" wx:if="{{item.earliestExpiry || item.theoreticalExpiry}}">到期 {{item.earliestExpiry || item.theoreticalExpiry}}{{!item.earliestExpiry && item.theoreticalExpiry ? '（约）' : ''}}</text>
+            <text wx:else class="sku-expiry sku-empty">到期 —</text>
+          </view>
+        </view>
+      </view>
+      <text wx:if="{{!selecting}}" class="sku-arrow">›</text>
+    </view>
+  </block>
+
+  <view wx:else class="empty">
+    <view class="empty-emoji">📦</view>
+    <view class="empty-text">暂无原料，点击右上角新增</view>
+  </view>
+
+  <!-- 底部批量操作栏 -->
+  <view wx:if="{{selecting}}" class="bottom-ops">
+    <view class="ops-info">已选 <text class="ops-count">{{selectedCount}}</text> 项</view>
+    <button class="btn danger" bindtap="batchDelete">删除</button>
+    <button class="btn ghost" bindtap="batchEdit">批量改分类</button>
+    <button class="btn primary" bindtap="enterSelect">完成</button>
+  </view>
+</view>
+
+<!-- 新增/编辑弹层 -->
+<view wx:if="{{editing}}" class="mask {{themeClass}}" catchtouchmove="noop">
+  <view class="sheet" catchtouchmove="noop" >
+    <view class="sheet-title">{{editId?'编辑原料':'新增原料'}}</view>
+    <view class="sheet-close" bindtap="hideForm">×</view>
+
+    <view class="sheet-body">
+      <view class="field-row name-img-row">
+        <view class="field name-field">
+          <view class="field-label">名称</view>
+          <input type="text" class="field-input" adjust-position="{{false}}" value="{{form.name}}" placeholder="如：巴西咖啡豆" data-field="name" bindinput="onField"/>
+        </view>
+        <!-- 原料图片（可选上传） -->
+        <view class="img-upload">
+          <view wx:if="{{imagePath || imageFileID}}" class="img-preview" bindtap="onChooseImage">
+            <image class="img-thumb" src="{{imagePath || imageFileID}}" mode="aspectFill"/>
+            <view class="img-del" catchtap="removeImage">×</view>
+          </view>
+          <view wx:else class="img-add" bindtap="onChooseImage">
+            <text class="img-add-ico">＋</text>
+            <text class="img-add-txt">上传</text>
+          </view>
+        </view>
+      </view>
+      <view class="field-row">
+        <view class="field">
+          <view class="field-label">分类</view>
+          <picker mode="selector" range="{{categories}}" value="{{form.categoryIndex}}" bindchange="onCategory">
+            <view class="picker-box">{{categories[form.categoryIndex] || '请选择'}}</view>
+          </picker>
+        </view>
+        <view class="field">
+          <view class="field-label">规格/单位</view>
+          <picker mode="selector" range="{{unitOptions}}" value="{{form.unitIndex}}" bindchange="onUnit">
+            <view class="picker-box">{{form.unit || '件'}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="field-row">
+        <view class="field">
+          <view class="field-label">参考单价</view>
+          <input type="digit" class="field-input" adjust-position="{{false}}" value="{{form.price}}" placeholder="0.00" data-field="price" bindinput="onField"/>
+        </view>
+        <view class="field">
+          <view class="field-label">供应商</view>
+          <view class="picker-box" bindtap="openSupplierPicker">
+            <text>{{form.defaultSupplier || '选择供货商'}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="field-row">
+        <view class="field">
+          <view class="field-label">基准单位</view>
+          <picker mode="selector" range="{{baseUnits}}" value="{{baseUnits.indexOf(form.baseUnit)}}" bindchange="onBaseUnit">
+            <view class="picker-box">{{form.baseUnit || 'g'}}</view>
+          </picker>
+        </view>
+        <view class="field">
+          <view class="field-label">每单位含量（{{form.unit || '件'}} = ? {{form.baseUnit || 'g'}}）</view>
+          <input type="digit" class="field-input" adjust-position="{{false}}" value="{{form.baseAmount}}" placeholder="如 2500" data-field="baseAmount" bindinput="onField"/>
+        </view>
+      </view>
+      <view class="field">
+        <view class="field-label">保质期</view>
+        <view class="picker-row">
+          <input type="digit" class="field-input shelf-input" adjust-position="{{false}}" value="{{form.shelfValue}}" placeholder="如 12" data-field="shelfValue" bindinput="onShelfValue"/>
+          <picker mode="selector" range="{{shelfUnits}}" value="{{form.shelfUnit==='天'?1:0}}" bindchange="onShelfUnit">
+            <view class="picker-box shelf-unit">{{form.shelfUnit}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="field">
+        <view class="field-label">备注</view>
+        <input type="text" class="field-input" adjust-position="{{false}}" value="{{form.remark}}" placeholder="可选，如批次/产地" data-field="remark" bindinput="onField"/>
+      </view>
+    </view>
+
+    <view class="sheet-footer">
+      <button class="btn primary block" bindtap="save">{{editId?'保存':'确认新增'}}</button>
+      <view class="sheet-actions">
+        <button class="btn ghost block" bindtap="hideForm">取消</button>
+        <button wx:if="{{editId}}" class="btn danger block" bindtap="remove" data-id="{{editId}}">删除</button>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 批量改分类弹层 -->
+<view wx:if="{{batchCatSheet}}" class="mask {{themeClass}}" catchtouchmove="noop">
+  <view class="sheet" catchtouchmove="noop" >
+    <view class="sheet-title">批量改分类（{{selectedCount}} 项）</view>
+    <view class="sheet-close" bindtap="hideBatchCat">×</view>
+    <view class="sheet-body">
+      <view class="cat-grid">
+        <view wx:for="{{categories}}" wx:key="*this" class="cat-opt {{batchCatIdx===index?'active':''}}" bindtap="onBatchCat" data-idx="{{index}}">{{item}}</view>
+      </view>
+    </view>
+    <view class="sheet-footer">
+      <button class="btn primary block mt" bindtap="applyBatchCat" disabled="{{batchSaving}}">{{batchSaving ? '保存中…' : '应用'}}</button>
+      <button class="btn ghost block mt" bindtap="hideBatchCat">取消</button>
+    </view>
+  </view>
+</view>
+
+<!-- 批量添加弹层 -->
+<view wx:if="{{batchAddSheet}}" class="mask {{themeClass}}" catchtouchmove="noop">
+  <view class="sheet" catchtouchmove="noop" >
+    <view class="sheet-title">批量添加原料</view>
+    <view class="sheet-close" bindtap="hideBatchAdd">×</view>
+    <view class="sheet-body">
+      <view class="field">
+        <view class="field-label">每行一条，格式：名称,分类,单位,安全库存,单价,供应商,保质期值,保质期单位（月/天，后两项可选）</view>
+        <textarea class="batch-textarea" adjust-position="{{false}}" value="{{batchText}}" placeholder="巴西咖啡豆,咖啡豆,g,500,80,供货商A,12,月&#10;鲜牛奶,牛奶,ml,2000,12,供货商B,7,天" data-field="batchText" bindinput="onBatchText" maxlength="-1" auto-height/>
+      </view>
+    </view>
+    <view class="sheet-footer">
+      <button class="btn primary block mt" bindtap="applyBatchAdd" disabled="{{batchAdding}}">{{batchAdding ? '添加中…' : '确认添加'}}</button>
+      <button class="btn ghost block mt" bindtap="hideBatchAdd">取消</button>
+    </view>
+  </view>
+</view>
+
+<!-- 选择供货商弹层 -->
+<view wx:if="{{supplierPicker}}" class="mask {{themeClass}}" catchtouchmove="noop">
+  <view class="sheet" catchtouchmove="noop">
+    <view class="sheet-title">选择供货商</view>
+    <view class="sheet-close" bindtap="closeSupplierPicker">×</view>
+    <view class="sheet-body">
+      <view class="sup-search">
+        <text class="sup-search-ico">🔍</text>
+        <input class="sup-search-input" value="{{supplierKeyword}}" placeholder="搜索供货商" bindinput="onSupplierSearch"/>
+      </view>
+      <scroll-view scroll-y class="sup-list">
+        <view wx:if="{{suppliers.length === 0}}" class="sup-empty">暂无供货商，点击下方新增</view>
+        <view
+          wx:for="{{suppliers}}"
+          wx:key="*this"
+          wx:if="{{!supplierKeyword || item.indexOf(supplierKeyword) >= 0}}"
+          class="sup-item {{form.defaultSupplier === item ? 'active' : ''}}"
+          bindtap="selectSupplier"
+          data-name="{{item}}">
+          <text class="sup-name">{{item}}</text>
+          <text wx:if="{{form.defaultSupplier === item}}" class="sup-check">✓</text>
+        </view>
+      </scroll-view>
+      <block wx:if="{{addingSupplier}}">
+        <view class="field" style="margin-top: 32rpx;">
+          <view class="field-label">新增供货商名称</view>
+          <input class="field-input" adjust-position="{{false}}" value="{{newSupplierName}}" placeholder="如：淘宝丨红琪" bindinput="onNewSupplierName"/>
+        </view>
+        <button class="btn primary block" bindtap="confirmAddSupplier" disabled="{{!canAddSupplier || supplierSaving}}">{{supplierSaving ? '保存中…' : '确认新增'}}</button>
+        <button class="btn ghost block mt" bindtap="closeAddSupplier" disabled="{{supplierSaving}}">返回</button>
+      </block>
+      <button wx:else class="btn ghost block mt" bindtap="showAddSupplier">＋ 新增供货商</button>
+    </view>
+  </view>
+</view>
+
+<!-- 全局自绘确认弹窗 -->
+<view wx:if="{{_modal.show}}" class="modal-mask {{_modal.themeClass}}" catchtouchmove="onModalNoop">
+  <view class="modal-box" catchtouchmove="onModalNoop">
+    <view class="modal-title">{{_modal.title}}</view>
+    <view class="modal-content">{{_modal.content}}</view>
+    <view class="modal-actions">
+      <button wx:if="{{_modal.showCancel}}" class="btn modal-btn-cancel" bindtap="onModalCancel">{{_modal.cancelText}}</button>
+      <button class="btn {{_modal.danger ? 'danger' : 'modal-btn-ok'}}" bindtap="onModalConfirm">{{_modal.confirmText}}</button>
+    </view>
+  </view>
+</view>

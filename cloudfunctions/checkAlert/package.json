@@ -1,0 +1,9 @@
+{
+  "name": "checkAlert",
+  "version": "1.0.0",
+  "description": "预警重算",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

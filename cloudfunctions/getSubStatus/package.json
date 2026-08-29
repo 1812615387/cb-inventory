@@ -1,0 +1,9 @@
+{
+  "name": "getSubStatus",
+  "version": "1.0.0",
+  "description": "订阅状态查询",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

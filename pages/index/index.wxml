@@ -1,0 +1,150 @@
+<view class="page dash {{themeClass}}">
+  <!-- 顶部名片卡 -->
+  <view class="dash-header card-id">
+    <view class="dash-meta">
+      <view class="dash-greet">早上好，店长 ☕</view>
+      <view class="dash-store">{{storeName || '默认门店'}}</view>
+      <view class="dash-date">{{today}} · {{weekday}}</view>
+    </view>
+    <view class="dash-avatar">
+      <image wx:if="{{avatarUrl}}" class="dash-avatar-img" src="{{avatarUrl}}" mode="aspectFill"/>
+      <text wx:else>☕</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty"><view class="empty-text">加载中…</view></view>
+
+  <block wx:else>
+    <!-- 指标网格 -->
+    <view class="metrics">
+      <view class="metric card-deco" hover-class="metric-hover" bindtap="goStockIn">
+        <view class="metric-top">
+          <view class="metric-icon mi-in">↓</view>
+          <text class="metric-label">今日入库</text>
+        </view>
+        <view class="metric-num">{{todayIn.count}}</view>
+        <view class="metric-sub success">+12% 较昨日</view>
+      </view>
+      <view class="metric card-deco" hover-class="metric-hover" bindtap="goSku">
+        <view class="metric-top">
+          <view class="metric-icon mi-sku">📦</view>
+          <text class="metric-label">总 SKU</text>
+        </view>
+        <view class="metric-num">{{skuCount}}</view>
+        <view class="metric-sub">在管商品</view>
+      </view>
+      <view class="metric card-deco" hover-class="metric-hover" bindtap="goStockOut">
+        <view class="metric-top">
+          <view class="metric-icon mi-out">↑</view>
+          <text class="metric-label">今日出库</text>
+        </view>
+        <view class="metric-num">{{todayOut.count}}</view>
+        <view class="metric-sub">正常消耗</view>
+      </view>
+      <view class="metric warn card-deco" hover-class="metric-hover" bindtap="goAlert">
+        <view class="metric-top">
+          <view class="metric-icon mi-warn">⚠</view>
+          <text class="metric-label">低库存</text>
+        </view>
+        <view class="metric-num metric-num-warn">{{lowStock}}</view>
+        <view class="metric-sub danger">需要补货</view>
+      </view>
+    </view>
+
+    <!-- 待采购汇总 -->
+    <view class="purchase-card" bindtap="goPurchase">
+      <view class="pc-left">
+        <view class="pc-icon">🛒</view>
+        <view class="pc-info">
+          <view class="pc-title">待采购建议</view>
+          <view class="pc-sub" wx:if="{{hasPending}}">{{pendingCount}} 项 · 共 {{pendingQty}} 件</view>
+          <view class="pc-sub" wx:else>暂无待采购项</view>
+        </view>
+      </view>
+      <view class="pc-right">
+        <view class="pc-amount" wx:if="{{hasPending}}">¥{{pendingAmount}}</view>
+        <view class="pc-btn">去采购 →</view>
+      </view>
+    </view>
+
+    <!-- 快捷操作 -->
+    <view class="section-head">
+      <text class="section-title">快捷操作</text>
+      <text class="section-edit" bindtap="openQuickEdit">编辑</text>
+    </view>
+    <view class="quick-actions">
+      <button wx:for="{{quickActions}}" wx:key="key" class="icon-btn quick-action qa-{{item.qa}}" bindtap="goQuick" data-key="{{item.key}}">
+        <text class="qa-ico">{{item.icon}}</text>
+        <text class="qa-txt">{{item.label}}</text>
+      </button>
+    </view>
+
+    <!-- 今日统计图 -->
+    <view class="section-head">
+      <text class="section-title">今日出入库统计</text>
+      <text class="section-unit">单位：件</text>
+    </view>
+    <view class="card chart-card">
+      <view class="chart">
+        <view wx:for="{{chartData}}" wx:key="index" class="chart-col">
+          <view class="chart-bars">
+            <view class="bar in" style="height:{{item.in}}%"></view>
+            <view class="bar out" style="height:{{item.out}}%"></view>
+          </view>
+          <text class="chart-label">{{item.label}}</text>
+        </view>
+      </view>
+      <view class="chart-legend">
+        <view class="legend-item"><view class="dot dot-in"></view><text>入库</text></view>
+        <view class="legend-item"><view class="dot dot-out"></view><text>出库</text></view>
+      </view>
+    </view>
+
+    <!-- 低库存预警 -->
+    <view class="section-head">
+      <text class="section-title">低库存预警</text>
+      <text class="section-more" bindtap="goAlert">查看全部 →</text>
+    </view>
+
+    <view wx:if="{{hasTopAlerts}}">
+      <view wx:for="{{topAlerts}}" wx:key="_id" class="alert-mini {{item.level}}" bindtap="goAlert">
+        <view class="thumb">{{item.emoji || '☕'}}</view>
+        <view class="alert-mini-main">
+          <view class="alert-mini-name">{{item.skuName}}</view>
+          <view class="alert-mini-meta">剩余 {{item.quantity || 0}} {{item.unit || '件'}} / 安全线 {{item.threshold || item.safetyStock || 0}}</view>
+          <view class="progress"><view class="progress-bar {{item.barClass}}" style="width:{{item.pct}}%"></view></view>
+        </view>
+        <view class="status-tag {{item.level}}">{{item.levelText}}</view>
+      </view>
+    </view>
+
+    <view wx:else class="card empty-card">
+      <view class="empty-emoji">✅</view>
+      <view class="empty-text">暂无低库存预警</view>
+    </view>
+  </block>
+
+  <!-- 快捷操作自定义面板 -->
+  <view wx:if="{{quickEdit}}" class="mask {{themeClass}}" catchtouchmove="noop">
+    <view class="sheet" catchtouchmove="noop">
+      <view class="sheet-title">自定义快捷操作</view>
+      <view class="sheet-close" bindtap="stopQuickEdit">×</view>
+      <view class="sheet-body">
+        <view class="quick-edit-tip">最多选择 3 个，已选 {{quickSelectedCount}} 个</view>
+        <view class="quick-edit-grid">
+          <view wx:for="{{quickAll}}" wx:key="key"
+                class="quick-edit-item {{quickSel[item.key] ? 'sel qa-' + item.qa : ''}}"
+                bindtap="toggleQuick" data-key="{{item.key}}">
+            <text class="qe-icon">{{item.icon}}</text>
+            <text class="qe-label">{{item.label}}</text>
+            <text wx:if="{{quickSel[item.key]}}" class="qe-check">✓</text>
+          </view>
+        </view>
+      </view>
+      <view class="sheet-footer">
+        <button class="btn primary block" bindtap="saveQuickEdit">保存配置</button>
+        <button class="btn ghost block" bindtap="stopQuickEdit">取消</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,89 @@
+<view class="page page-pb {{themeClass}}">
+  <view class="appbar">
+    <view class="appbar-title">库存预警
+      <text wx:if="{{counts.total>0}}" class="title-badge">{{counts.total}}项预警</text>
+    </view>
+  </view>
+
+  <!-- 切换 -->
+  <view class="segment">
+    <view class="seg-item {{activeTab==='low'?'active':''}}" bindtap="switchTab" data-tab="low">低库存预警</view>
+    <view class="seg-item {{activeTab==='near'?'active':''}}" bindtap="switchTab" data-tab="near">过期预警</view>
+    <view class="seg-item {{activeTab==='resolved'?'active':''}}" bindtap="switchTab" data-tab="resolved">已处理</view>
+  </view>
+
+  <!-- 统计 -->
+  <view class="alert-summary">
+    <view class="summary-pill danger">
+      <view class="pill-num">{{counts.critical}}</view>
+      <view class="pill-label">紧急</view>
+    </view>
+    <view class="summary-pill warning">
+      <view class="pill-num">{{counts.warning}}</view>
+      <view class="pill-label">预警</view>
+    </view>
+    <view class="summary-pill success">
+      <view class="pill-num">{{counts.normal}}</view>
+      <view class="pill-label">正常</view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty"><view class="empty-text">加载中…</view></view>
+
+  <block wx:elif="{{hasList}}">
+    <view wx:for="{{list}}" wx:key="_id" class="alert-card">
+      <view class="alert-main">
+        <view class="thumb">{{item.emoji || '☕'}}</view>
+        <view class="alert-info">
+          <view class="alert-name-wrap">
+            <text class="alert-name">{{item.skuName || '未命名原料'}}</text>
+            <view class="status-tag {{item.level}}">{{item.levelText}}</view>
+          </view>
+          <view class="alert-meta" wx:if="{{activeTab==='low'}}">{{item.subText}}</view>
+          <view class="alert-meta" wx:else>{{item.batchNo}} · {{item.expiredText || ('剩 ' + item.daysToExpiry + ' 天')}}</view>
+        </view>
+      </view>
+
+      <view class="watermark" wx:if="{{activeTab==='low'}}">
+        <view class="water-label">
+          <text>库存水位</text>
+          <text class="water-value">{{item.currentQty || item.quantity || 0}} / {{item.safetyStock || item.threshold || 0}} {{item.unit || '件'}}</text>
+        </view>
+        <view class="progress">
+          <view class="progress-bar {{item.barClass}}" style="width:{{item.pct}}%"></view>
+        </view>
+        <view class="scale">
+          <text>0</text>
+          <text>安全线 {{item.safetyStock || item.threshold || 0}}{{item.unit || '件'}}</text>
+          <text>{{item.maxScale}}{{item.unit || '件'}}</text>
+        </view>
+      </view>
+
+      <view class="watermark" wx:else>
+        <view class="water-label">
+          <text>{{item.expired ? '已过期' : '剩余保质期'}}</text>
+          <text class="water-value {{item.expired ? 'expired' : ''}}">{{item.expiredText || ('剩 ' + item.daysToExpiry + ' 天')}}</text>
+        </view>
+        <view class="progress">
+          <view class="progress-bar {{item.expired ? 'danger' : 'warn'}}" style="width:{{item.pct}}%"></view>
+        </view>
+        <view class="scale">
+          <text>0天</text>
+          <text>预警线</text>
+          <text>新鲜</text>
+        </view>
+      </view>
+
+      <button wx:if="{{activeTab==='low'}}" class="btn primary restock-btn" bindtap="goStock" data-id="{{item.skuId}}">
+        <text class="cart-ico">🛒</text> 一键补货
+      </button>
+      <button wx:elif="{{activeTab==='near'}}" class="btn ghost resolve-btn" data-id="{{item._id}}" bindtap="resolve">标记已处理</button>
+      <view wx:else class="resolved-tag">✓ {{item.resolvedText}}</view>
+    </view>
+  </block>
+
+  <view wx:else class="empty">
+    <view class="empty-emoji">✅</view>
+    <view class="empty-text">{{activeTab==='low'?'暂无低库存预警' : (activeTab==='near'?'暂无临期预警':'暂无已处理记录')}}</view>
+  </view>
+</view>

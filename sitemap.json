@@ -1,0 +1,9 @@
+{
+  "desc": "关于本 Mini Program 页面是否被微信索引的配置文件",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

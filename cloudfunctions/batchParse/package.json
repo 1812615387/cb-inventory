@@ -1,0 +1,11 @@
+{
+  "name": "batchParse",
+  "version": "1.0.0",
+  "description": "采购单据批量解析（Excel/CSV + 腾讯云 OCR 图片）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "xlsx": "^0.18.5",
+    "tencentcloud-sdk-nodejs-ocr": "^4.0.0"
+  }
+}

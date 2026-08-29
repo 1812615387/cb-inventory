@@ -1,0 +1,37 @@
+/* 授权登录页 - 莫兰迪雾绿主题 */
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #2F5D50 0%, #9A8A82 55%, #B8A898 100%);
+  display: flex; align-items: center; justify-content: center;
+  padding: calc(32rpx + env(safe-area-inset-top)) 48rpx calc(48rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+.login-scroll { width: 100%; height: 100vh; box-sizing: border-box; }
+
+.login-card { width: 100%; max-width: 640rpx; box-sizing: border-box; background: #FFFFFF; border-radius: 32rpx; padding: 64rpx 48rpx 48rpx; box-shadow: 0 24rpx 64rpx rgba(62, 56, 51, 0.28); display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+.brand-badge { width: 128rpx; height: 128rpx; border-radius: 50%; background: #F5EEE6; display: flex; align-items: center; justify-content: center; font-size: 72rpx; margin-bottom: 16rpx; box-shadow: 0 8rpx 24rpx rgba(176, 125, 43, 0.25); }
+.brand-name { font-size: 40rpx; font-weight: 700; color: #3E3833; }
+.brand-sub { font-size: 24rpx; color: #6B6B66; margin-top: 8rpx; margin-bottom: 48rpx; }
+
+.avatar-picker { background: transparent; padding: 0; margin: 0 0 40rpx; line-height: 1.4; display: flex; flex-direction: column; align-items: center; }
+.avatar-picker::after { border: none; }
+.avatar-img { width: 160rpx; height: 160rpx; border-radius: 50%; border: 4rpx solid #2F5D50; background: #E3DED7; box-shadow: 0 6rpx 24rpx rgba(61, 56, 51, 0.08), 0 2rpx 6rpx rgba(61, 56, 51, 0.04); }
+.avatar-placeholder { display: flex; align-items: center; justify-content: center; }
+.avatar-placeholder .plus { font-size: 72rpx; color: #2F5D50; font-weight: 300; }
+.avatar-tip { font-size: 24rpx; color: #6B6B66; margin-top: 16rpx; }
+
+.field { width: 100%; text-align: left; margin-bottom: 32rpx; }
+.field-label { font-size: 24rpx; color: #6B6B66; margin-bottom: 8rpx; font-weight: 500; }
+.field-input { width: 100%; background: transparent; border: none; padding: 0; margin: 0; font-size: 28rpx; line-height: 44rpx; color: #1F1F1F; display: block; min-height: 44rpx; box-sizing: border-box; outline: none; }
+.input-wrap { background: #FFFFFF; border-radius: 16rpx; border: 2rpx solid #E3DED7; padding: 22rpx 28rpx; box-sizing: border-box; display: flex; align-items: center; }
+.input-wrap:focus-within { border-color: #2F5D50; }
+.ph { color: #A8A39C; }
+
+.submit-btn { width: 100%; margin-top: 8rpx; }
+.privacy { font-size: 20rpx; color: #A8A39C; margin-top: 16rpx; }
+.privacy-link { color: #2F5D50; font-weight: 500; }
+
+/* 协议/政策弹层内容区 */
+.policy-content { max-height: 65vh; padding: 16rpx 4rpx; text-align: left; }
+.policy-content rich-text { font-size: 28rpx; }

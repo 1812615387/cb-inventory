@@ -1,0 +1,123 @@
+/* pages/purchase/purchase.wxss 采购建议（复用 v2 全局设计系统，色值字面量） */
+.bar-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16rpx; padding: 0 8rpx;
+}
+.bar-info { font-size: 24rpx; color: #6B6B66; }
+.bar-links { display: flex; gap: 32rpx; }
+.link { font-size: 24rpx; color: #2F5D50; font-weight: 600; }
+
+.sug-card {
+  display: flex; align-items: flex-start; gap: 16rpx;
+  background: #fff; border-radius: 24rpx;
+  padding: 32rpx; margin-bottom: 24rpx;
+  border: 1rpx solid rgba(61, 56, 51, 0.06);
+  box-shadow: 0 12rpx 36rpx rgba(61, 56, 51, 0.10), 0 4rpx 10rpx rgba(61, 56, 51, 0.06);
+}
+.sug-check { padding-top: 4rpx; }
+.sug-main { flex: 1; min-width: 0; }
+.sug-head { display: flex; align-items: center; gap: 12rpx; margin-bottom: 12rpx; }
+.sug-name { font-size: 32rpx; font-weight: 700; color: #1F1F1F; }
+.sug-meta { font-size: 24rpx; color: #6B6B66; margin-bottom: 6rpx; }
+.sug-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 12rpx; padding-top: 12rpx; border-top: 1rpx solid rgba(61, 56, 51, 0.06);
+}
+.sug-qty { font-size: 24rpx; color: #6B6B66; }
+.qty-num { font-size: 32rpx; font-weight: 700; color: #C8B098; margin-left: 4rpx; }
+.sug-amount { font-size: 24rpx; color: #2F5D50; font-weight: 600; }
+
+/* 采购单卡片 */
+.order-card {
+  background: #fff; border-radius: 24rpx;
+  padding: 32rpx; margin-bottom: 24rpx;
+  border: 1rpx solid rgba(61, 56, 51, 0.06);
+  box-shadow: 0 12rpx 36rpx rgba(61, 56, 51, 0.10), 0 4rpx 10rpx rgba(61, 56, 51, 0.06);
+}
+.order-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12rpx; }
+.order-date { font-size: 24rpx; color: #6B6B66; }
+.order-sum { display: flex; align-items: center; justify-content: space-between; font-size: 28rpx; margin-bottom: 16rpx; }
+.order-amt { font-size: 32rpx; font-weight: 700; color: #2F5D50; }
+.order-item {
+  display: flex; align-items: center; gap: 16rpx;
+  padding: 12rpx 0; border-top: 1rpx solid rgba(61, 56, 51, 0.06);
+  font-size: 24rpx;
+}
+.oi-name { flex: 1; color: #1F1F1F; }
+.oi-qty { color: #C8B098; font-weight: 600; }
+.oi-sup { color: #6B6B66; font-size: 22rpx; }
+.order-ops { display: flex; align-items: center; justify-content: space-between; margin-top: 16rpx; flex-wrap: wrap; gap: 12rpx; }
+.op-del { font-size: 24rpx; color: #B23B2E; flex-shrink: 0; }
+.order-btns { display: flex; flex: 1; justify-content: flex-end; gap: 12rpx; flex-wrap: wrap; min-width: 0; }
+.order-btns .btn.sm { min-height: 64rpx; padding: 12rpx 20rpx; font-size: 22rpx; margin: 0; min-width: 0; max-width: 100%; white-space: nowrap; }
+.submit-btn { flex: 1; margin: 0; min-width: 0; }
+
+.bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 16rpx 32rpx calc(16rpx + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); -webkit-backdrop-filter: blur(24rpx); backdrop-filter: blur(24rpx); box-shadow: 0 -8rpx 32rpx rgba(61,56,51,0.08); z-index: 1000; display: flex; align-items: center; gap: 16rpx; }
+.bottom-bar .bar-info { flex: 1; min-width: 0; }
+.bottom-bar .submit-btn { flex: 1 1 0; min-width: 0; padding: 20rpx 0; font-size: 26rpx; }
+
+
+.sheet-title { font-size: 40rpx; font-weight: 700; color: #1F1F1F; margin-bottom: 32rpx; }
+.sheet-close { position: absolute; right: 32rpx; top: 48rpx; width: 48rpx; height: 48rpx; display: flex; align-items: center; justify-content: center; font-size: 36rpx; color: #6B6B66; }
+.field { margin-bottom: 16rpx; }
+.field-label { font-size: 24rpx; color: #6B6B66; margin-bottom: 8rpx; }
+.picker-box { background: rgba(237, 235, 230, 0.50); border-radius: 16rpx; padding: 20rpx; font-size: 28rpx; color: #1F1F1F; }
+
+/* ===== 主题跟随：采购建议页 ===== */
+.theme-minimal .bar-info { color: #6B7280; }
+.theme-minimal .link { color: #1565C0; }
+.theme-minimal .sug-card,
+.theme-minimal .order-card { background: #FFFFFF; border-color: rgba(21,101,192,0.12); box-shadow: 0 12rpx 36rpx rgba(21,101,192,0.06), 0 4rpx 10rpx rgba(21,101,192,0.03); }
+.theme-minimal .sug-name,
+.theme-minimal .oi-name { color: #212121; }
+.theme-minimal .sug-meta,
+.theme-minimal .oi-sup,
+.theme-minimal .order-date { color: #6B7280; }
+.theme-minimal .qty-num { color: #F57C00; }
+.theme-minimal .sug-amount,
+.theme-minimal .order-amt { color: #1565C0; }
+.theme-minimal .op-del { color: #D32F2F; }
+.theme-minimal .bottom-bar { background: #FFFFFF; box-shadow: 0 -8rpx 32rpx rgba(21,101,192,0.08); }
+.theme-minimal .sheet-title,
+.theme-minimal .sheet-close { color: #212121; }
+.theme-minimal .field-label { color: #616161; }
+.theme-minimal .picker-box { background: #FFFFFF; border-color: #E0E6EE; color: #212121; }
+
+.theme-tech .bar-info { color: #9E9E9E; }
+.theme-tech .link { color: #4FC3F7; }
+.theme-tech .sug-card,
+.theme-tech .order-card { background: #1A1A2E; border-color: rgba(41,121,255,0.25); box-shadow: 0 12rpx 36rpx rgba(0,0,0,0.35), 0 4rpx 10rpx rgba(0,0,0,0.20); }
+.theme-tech .sug-name,
+.theme-tech .oi-name { color: #FFFFFF; }
+.theme-tech .sug-meta,
+.theme-tech .oi-sup,
+.theme-tech .order-date { color: #9E9E9E; }
+.theme-tech .qty-num { color: #FFD54F; }
+.theme-tech .sug-amount,
+.theme-tech .order-amt { color: #4FC3F7; }
+.theme-tech .op-del { color: #FF5252; }
+.theme-tech .bottom-bar { background: #1A1A2E; box-shadow: 0 -8rpx 32rpx rgba(0,0,0,0.4); }
+.theme-tech .sheet-title,
+.theme-tech .sheet-close { color: #FFFFFF; }
+.theme-tech .field-label { color: #9E9E9E; }
+.theme-tech .picker-box { background: #232348; border-color: rgba(41,121,255,0.25); color: #FFFFFF; }
+
+/* ===== 莫兰迪橙主题跟随：采购建议页 ===== */
+.theme-morandi .bar-info { color: #8A837B; }
+.theme-morandi .link { color: #C08A5E; }
+.theme-morandi .sug-card,
+.theme-morandi .order-card { background: #FFFFFF; border-color: rgba(196,176,158,0.45); box-shadow: 0 12rpx 36rpx rgba(126,107,89,0.08), 0 4rpx 10rpx rgba(126,107,89,0.04); }
+.theme-morandi .sug-name,
+.theme-morandi .oi-name { color: #3E3833; }
+.theme-morandi .sug-meta,
+.theme-morandi .oi-sup,
+.theme-morandi .order-date { color: #8A837B; }
+.theme-morandi .qty-num { color: #C7A05A; }
+.theme-morandi .sug-amount,
+.theme-morandi .order-amt { color: #C08A5E; }
+.theme-morandi .op-del { color: #B25E4E; }
+.theme-morandi .bottom-bar { background: rgba(245,239,233,0.96); box-shadow: 0 -8rpx 32rpx rgba(126,107,89,0.10); }
+.theme-morandi .sheet-title,
+.theme-morandi .sheet-close { color: #3E3833; }
+.theme-morandi .field-label { color: #8A837B; }
+.theme-morandi .picker-box { background: #FFFFFF; border-color: rgba(196,176,158,0.45); color: #3E3833; }

@@ -1,0 +1,166 @@
+<view class="page page-pb mine {{themeClass}}">
+  <view class="appbar">
+    <view class="appbar-title">个人中心</view>
+  </view>
+
+  <!-- 资料卡 -->
+  <view class="profile-card">
+    <view class="profile-top">
+      <view class="avatar-img">
+        <image wx:if="{{avatarUrl}}" class="avatar-img-pic" src="{{avatarUrl}}" mode="aspectFill"/>
+        <text wx:else>☕</text>
+      </view>
+      <view class="profile-text">
+        <view class="profile-name">{{nickname || '店长'}}</view>
+        <view class="profile-role">店长</view>
+        <view class="store-tag">{{storeName || '默认门店'}}</view>
+      </view>
+    </view>
+    <view class="profile-stats">
+      <view class="stat-cell">
+        <view class="stat-num">{{monthOps}}</view>
+        <view class="stat-label">本月操作</view>
+      </view>
+      <view class="stat-cell">
+        <view class="stat-num">{{workDays}}</view>
+        <view class="stat-label">天在岗</view>
+      </view>
+      <view class="stat-cell">
+        <view class="stat-num">{{accuracy}}%</view>
+        <view class="stat-label">准确率</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 预警设置 -->
+  <view class="card setting-card">
+    <view class="card-title-row">
+      <view class="card-title">库存规则设置</view>
+    </view>
+    <view class="input-row">
+      <text class="input-label">临期预警天数</text>
+      <view class="input-wrap">
+        <input type="number" class="num-input" value="{{nearExpiryDays}}" data-field="nearExpiryDays" bindinput="onNumInput" bindblur="onNumBlur"/>
+        <text class="input-unit">天</text>
+      </view>
+    </view>
+    <view class="setting-hint">保质期剩余天数 ≤ 该值时触发临期预警（1-60天）</view>
+    <view class="input-row">
+      <text class="input-label">采购补货周期</text>
+      <view class="input-wrap">
+        <input type="number" class="num-input" value="{{leadDays}}" data-field="leadDays" bindinput="onNumInput" bindblur="onNumBlur"/>
+        <text class="input-unit">天</text>
+      </view>
+    </view>
+    <view class="setting-hint">下单到到货的提前量，用于测算补货期内的预测消耗（1-30天）</view>
+    <view class="input-row">
+      <text class="input-label">消耗预测窗口</text>
+      <view class="input-wrap">
+        <input type="number" class="num-input" value="{{forecastDays}}" data-field="forecastDays" bindinput="onNumInput" bindblur="onNumBlur"/>
+        <text class="input-unit">天</text>
+      </view>
+    </view>
+    <view class="setting-hint">统计最近该天数内的出库量，推算日均消耗（7-90天）</view>
+    <button class="btn primary block mt" bindtap="saveSettings" disabled="{{saving}}">{{saving ? '保存中…' : '保存设置'}}</button>
+  </view>
+
+  <!-- 菜单（按用户指定顺序：个人中心-名片-库存规则设置-账户设置-主题中心-SKU管理-分类管理-采购建议-数据导出-通知设置-帮助与反馈-关于） -->
+  <view class="menu-list">
+    <view class="menu-item" bindtap="goAccount">
+      <text class="menu-icon">👤</text>
+      <view class="menu-text-wrap">
+        <text class="menu-title">账户设置</text>
+        <text class="menu-desc">修改密码、绑定手机</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goTheme">
+      <text class="menu-icon">🎨</text>
+      <view class="menu-text-wrap">
+        <text class="menu-title">主题中心</text>
+        <text class="menu-desc">当前主题：{{themeName}}</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goSku">
+      <text class="menu-icon">📦</text>
+      <view class="menu-text-wrap">
+        <text class="menu-title">SKU管理</text>
+        <text class="menu-desc">分类管理原料，批量增删改</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goCategory">
+      <text class="menu-icon">🏷️</text>
+      <view class="menu-text-wrap">
+        <text class="menu-title">分类管理</text>
+        <text class="menu-desc">原料 / 配方分类维护</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goSupplier">
+      <text class="menu-icon">🚚</text>
+      <view class="menu-text-wrap">
+        <text class="menu-title">供货商管理</text>
+        <text class="menu-desc">维护供货商列表、批量删除</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goPurchase">
+      <text class="menu-icon">🛒</text>
+      <view class="menu-text-wrap">
+        <text class="menu-title">采购建议</text>
+        <text class="menu-desc">安全库存+预测消耗，智能生成采购单</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goDataExport">
+      <text class="menu-icon">📊</text>
+      <view class="menu-text-wrap">
+        <text class="menu-title">数据导出</text>
+        <text class="menu-desc">导出采购单为 Excel</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item notify-item">
+      <text class="menu-icon">🔔</text>
+      <view class="menu-text-wrap">
+        <text class="menu-title">通知设置</text>
+        <text class="menu-desc">预警推送、到货提醒</text>
+      </view>
+      <switch class="notify-switch" checked="{{notifyOn}}" color="{{switchColor}}" bindchange="toggleNotify"/>
+    </view>
+    <view class="menu-item" bindtap="goHelp">
+      <text class="menu-icon">❓</text>
+      <view class="menu-text-wrap">
+        <text class="menu-title">帮助与反馈</text>
+        <text class="menu-desc">使用指南、意见反馈</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goAbout">
+      <text class="menu-icon">ℹ️</text>
+      <view class="menu-text-wrap">
+        <text class="menu-title">关于</text>
+        <text class="menu-desc">版本 {{version}}</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <button class="btn logout-btn logout-center" bindtap="logout">退出登录</button>
+
+  <view class="footer">熊谷缘库存管理 v{{version}}</view>
+
+  <!-- 全局自绘确认弹窗 -->
+  <view wx:if="{{_modal.show}}" class="modal-mask {{_modal.themeClass}}" catchtouchmove="onModalNoop">
+    <view class="modal-box" catchtouchmove="onModalNoop">
+      <view class="modal-title">{{_modal.title}}</view>
+      <view class="modal-content">{{_modal.content}}</view>
+      <view class="modal-actions">
+        <button wx:if="{{_modal.showCancel}}" class="btn modal-btn-cancel" bindtap="onModalCancel">{{_modal.cancelText}}</button>
+        <button class="btn {{_modal.danger ? 'danger' : 'modal-btn-ok'}}" bindtap="onModalConfirm">{{_modal.confirmText}}</button>
+      </view>
+    </view>
+  </view>
+</view>

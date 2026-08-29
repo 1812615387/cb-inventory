@@ -1,0 +1,53 @@
+/* 预警页 - 莫兰迪主题 */
+.appbar-title .title-badge { font-size: 24rpx; color: #B23B2E; font-weight: 600; margin-left: 8rpx; }
+
+.alert-summary { display: flex; gap: 16rpx; margin-bottom: 32rpx; }
+.summary-pill { flex: 1; text-align: center; background: #FFFFFF; border-radius: 24rpx; padding: 32rpx 0; box-shadow: 0 6rpx 24rpx rgba(61, 56, 51, 0.08), 0 2rpx 6rpx rgba(61, 56, 51, 0.04); }
+.summary-pill.danger { background: #F4E4E4; }
+.summary-pill.warning { background: #F5EDDD; }
+.summary-pill.success { background: #ECEFEC; }
+.summary-pill .pill-num { font-size: 48rpx; font-weight: 800; line-height: 1.2; }
+.summary-pill.danger .pill-num { color: #B23B2E; }
+.summary-pill.warning .pill-num { color: #D4B898; }
+.summary-pill.success .pill-num { color: #2F5D50; }
+.summary-pill .pill-label { font-size: 24rpx; color: #6B6B66; margin-top: 6rpx; }
+
+.alert-card { background: #FFFFFF; border-radius: 24rpx; padding: 32rpx; margin-bottom: 32rpx; box-shadow: 0 6rpx 24rpx rgba(61, 56, 51, 0.08), 0 2rpx 6rpx rgba(61, 56, 51, 0.04); }
+.alert-main { display: flex; align-items: center; gap: 16rpx; margin-bottom: 16rpx; }
+.alert-info { flex: 1; min-width: 0; }
+.alert-name-wrap { display: flex; justify-content: space-between; align-items: center; gap: 8rpx; margin-bottom: 4rpx; }
+.alert-name { font-size: 28rpx; font-weight: 700; color: #3E3833; }
+.alert-meta { font-size: 24rpx; color: #6B6B66; }
+
+.watermark { margin-bottom: 16rpx; }
+.water-label { display: flex; justify-content: space-between; font-size: 24rpx; color: #6B6B66; margin-bottom: 8rpx; }
+.water-value { color: #3E3833; font-weight: 600; }
+.water-value.expired { color: #C0492B; }
+.watermark .progress { height: 16rpx; margin-bottom: 8rpx; }
+.watermark .progress .progress-bar.warn { background: #C8B098; }
+.watermark .progress .progress-bar.danger { background: #C0492B; }
+.scale { display: flex; justify-content: space-between; font-size: 20rpx; color: #A8A39C; }
+
+.restock-btn, .resolve-btn { width: 100%; margin: 0; font-size: 28rpx; }
+.restock-btn { background: linear-gradient(90deg, #B23B2E, #C8B098); color: #fff; }
+.cart-ico { margin-right: 8rpx; }
+.resolve-btn { border: 2rpx solid #DED5CC; color: #6B6B66; background: #fff; }
+.resolved-tag { font-size: 24rpx; color: #2F5D50; font-weight: 600; text-align: right; }
+
+/* ===== 莫兰迪橙主题跟随 ===== */
+.theme-morandi .appbar-title .title-badge { color: #B25E4E; }
+.theme-morandi .summary-pill { background: #FFFFFF; }
+.theme-morandi .summary-pill.danger { background: rgba(192,113,94,0.16); }
+.theme-morandi .summary-pill.danger .pill-num { color: #B25E4E; }
+.theme-morandi .summary-pill.warning { background: rgba(199,160,90,0.18); }
+.theme-morandi .summary-pill.warning .pill-num { color: #B0883E; }
+.theme-morandi .summary-pill.success { background: rgba(126,155,122,0.16); }
+.theme-morandi .summary-pill.success .pill-num { color: #5E7A5A; }
+.theme-morandi .summary-pill .pill-label { color: #8A837B; }
+.theme-morandi .water-value { color: #3E3833; }
+.theme-morandi .water-value.expired { color: #B25E4E; }
+.theme-morandi .watermark .progress .progress-bar.warn { background: #C08A5E; }
+.theme-morandi .watermark .progress .progress-bar.danger { background: #B25E4E; }
+.theme-morandi .restock-btn { background: #C08A5E; }
+.theme-morandi .resolve-btn { border-color: rgba(196,176,158,0.45); color: #8A837B; background: #FFFFFF; }
+.theme-morandi .resolved-tag { color: #5E7A5A; }

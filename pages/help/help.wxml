@@ -1,0 +1,43 @@
+<view class="page help-page {{themeClass}}">
+  <view class="card contact-card">
+    <view class="section-title">管理员联系方式</view>
+    <view class="contact-info">
+      <view class="contact-name">熊谷缘咖啡馆</view>
+      <view class="contact-loc">广东 云浮</view>
+      <view class="wx-row" bindtap="copyWx">
+        <text class="wx-label">微信号</text>
+        <text class="wx-value">{{adminWx}}</text>
+        <text class="wx-copy">复制</text>
+      </view>
+      <view class="contact-tip">复制微信号后，打开微信添加管理员咨询</view>
+    </view>
+  </view>
+
+  <view class="card faq-card">
+    <view class="section-title">常见问题</view>
+    <view class="faq-list">
+      <view class="faq-item" wx:for="{{faq}}" wx:key="index" data-idx="{{index}}" bindtap="toggleFaq">
+        <view class="faq-q">
+          <text class="faq-dot">Q</text>
+          <text class="faq-text">{{item.q}}</text>
+          <text class="faq-arrow {{openIndex===index?'open':''}}">›</text>
+        </view>
+        <view class="faq-a" wx:if="{{openIndex===index}}">{{item.a}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card feedback-card">
+    <view class="section-title">意见反馈</view>
+    <textarea
+      class="feedback-textarea"
+      placeholder="请描述你遇到的问题或建议…"
+      placeholder-class="ph"
+      value="{{content}}"
+      bindinput="onContentInput"
+    />
+    <button class="btn primary block {{submitting?'disabled':''}}" bindtap="submitFeedback" disabled="{{submitting}}">
+      {{submitting ? '提交中…' : '提交反馈'}}
+    </button>
+  </view>
+</view>

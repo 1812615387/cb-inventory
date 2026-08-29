@@ -1,0 +1,55 @@
+/* 分类管理 - 莫兰迪主题 */
+.segment { display: flex; background: rgba(230, 228, 223, 0.40); border-radius: 24rpx; padding: 6rpx; margin-bottom: 32rpx; }
+.seg-item { flex: 1; text-align: center; padding: 16rpx 0; font-size: 28rpx; color: #6B6B66; border-radius: 16rpx; font-weight: 600; }
+.seg-item.active { background: rgba(255,255,255,0.90); box-shadow: 0 4rpx 16rpx rgba(61,56,51,0.10); color: #2F5D50; }
+
+.cat-list { background: #FFFFFF; border-radius: 24rpx; padding: 8rpx 32rpx; margin-bottom: 32rpx; box-shadow: 0 6rpx 24rpx rgba(61, 56, 51, 0.08), 0 2rpx 6rpx rgba(61, 56, 51, 0.04); }
+.cat-row { display: flex; align-items: center; justify-content: space-between; padding: 28rpx 0; border-bottom: 1rpx solid #F0EDE7; }
+.cat-row:last-child { border-bottom: none; }
+.cat-name { font-size: 30rpx; font-weight: 600; color: #3E3833; }
+.cat-del { font-size: 26rpx; color: #B23B2E; background: rgba(240,228,228,0.65); padding: 12rpx 28rpx; border-radius: 999rpx; font-weight: 600; }
+.cat-del:active { opacity: 0.7; }
+
+.add-row { display: flex; align-items: center; gap: 16rpx; margin-bottom: 24rpx; padding: 24rpx; background: #FFFFFF; border-radius: 24rpx; box-shadow: 0 6rpx 24rpx rgba(61, 56, 51, 0.08), 0 2rpx 6rpx rgba(61, 56, 51, 0.04); }
+.add-input { flex: 1; background: rgba(237, 235, 230, 0.50); border-radius: 16rpx; padding: 22rpx; font-size: 28rpx; color: #3E3833; }
+.add-btn { flex: 0 0 auto; margin: 0; padding: 22rpx 40rpx; font-size: 28rpx; }
+
+.tip { font-size: 24rpx; color: #6B6B66; background: #FFFFFF; padding: 24rpx 32rpx; border-radius: 24rpx; box-shadow: 0 6rpx 24rpx rgba(61, 56, 51, 0.08), 0 2rpx 6rpx rgba(61, 56, 51, 0.04); }
+
+/* ===== 主题跟随：分类页专属类隔离，防刷新时白块 / 科技主题下刺眼白 ===== */
+.theme-minimal .category-page { background: #F5F7FA; }
+.theme-minimal .segment { background: #ECEFF1; }
+.theme-minimal .seg-item { color: #616161; }
+.theme-minimal .seg-item.active { background: #FFFFFF; color: #1565C0; box-shadow: 0 4rpx 16rpx rgba(21,101,192,0.12); }
+.theme-minimal .cat-list,
+.theme-minimal .add-row,
+.theme-minimal .tip { background: #FFFFFF; border-color: #E0E6EE; box-shadow: none; }
+.theme-minimal .cat-row { border-bottom-color: #F0F0F0; }
+.theme-minimal .cat-name { color: #212121; }
+.theme-minimal .cat-del { color: #D32F2F; background: #FFEBEE; }
+.theme-minimal .add-input { background: #FFFFFF; color: #212121; border-color: #E0E0E0; }
+
+.theme-tech .category-page { background: #0F0F1E; }
+.theme-tech .segment { background: #232348; }
+.theme-tech .seg-item { color: #BDBDBD; }
+.theme-tech .seg-item.active { background: #1A1A2E; color: #4FC3F7; box-shadow: 0 4rpx 16rpx rgba(41,121,255,0.12); }
+.theme-tech .cat-list,
+.theme-tech .add-row,
+.theme-tech .tip { background: #1A1A2E; border-color: rgba(41,121,255,0.25); box-shadow: 0 4rpx 24rpx rgba(41,121,255,0.15); }
+.theme-tech .cat-row { border-bottom-color: rgba(41,121,255,0.25); }
+.theme-tech .cat-name { color: #FFFFFF; }
+.theme-tech .cat-del { color: #FF5252; background: rgba(244,67,54,0.18); }
+.theme-tech .add-input { background: #232348; color: #FFFFFF; border-color: rgba(41,121,255,0.25); }
+
+/* ===== 莫兰迪橙主题跟随 ===== */
+.theme-morandi .category-page { background: #F5EFE9; }
+.theme-morandi .segment { background: rgba(196,176,158,0.30); }
+.theme-morandi .seg-item { color: #8A837B; }
+.theme-morandi .seg-item.active { background: #FFFFFF; color: #C08A5E; box-shadow: 0 4rpx 16rpx rgba(192,138,94,0.14); }
+.theme-morandi .cat-list,
+.theme-morandi .add-row,
+.theme-morandi .tip { background: #FFFFFF; border-color: rgba(196,176,158,0.45); box-shadow: 0 6rpx 24rpx rgba(126,107,89,0.08), 0 2rpx 6rpx rgba(126,107,89,0.04); }
+.theme-morandi .cat-row { border-bottom-color: rgba(196,176,158,0.30); }
+.theme-morandi .cat-name { color: #3E3833; }
+.theme-morandi .cat-del { color: #B25E4E; background: rgba(192,113,94,0.16); }
+.theme-morandi .add-input { background: #FFFFFF; color: #3E3833; border-color: rgba(196,176,158,0.45); }

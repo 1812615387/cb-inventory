@@ -1,0 +1,63 @@
+<view class="page about-page {{themeClass}}">
+  <view class="brand">
+    <view class="brand-logo">☕</view>
+    <view class="brand-name">熊谷缘库存管理</view>
+    <view class="brand-sub">咖啡店原料 · 出入库 · 成本预警</view>
+    <view class="version">版本 {{version}}</view>
+  </view>
+
+  <view class="card intro-card">
+    <view class="section-title">功能介绍</view>
+    <view class="feature-list">
+      <view class="feature-item">
+        <text class="feature-icon">📦</text>
+        <view class="feature-text">
+          <text class="feature-name">多维度库存管理</text>
+          <text class="feature-desc">SKU、批次、库存日志一体化管理</text>
+        </view>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">🧾</text>
+        <view class="feature-text">
+          <text class="feature-name">配方成本核算</text>
+          <text class="feature-desc">原料配比与实时成本预警</text>
+        </view>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">📊</text>
+        <view class="feature-text">
+          <text class="feature-name">数据看板</text>
+          <text class="feature-desc">库存趋势、采购建议、导出报表</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card links-card">
+    <view class="link-row" data-type="agreement" bindtap="openPolicy">
+      <text>用户协议</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="link-row" data-type="privacy" bindtap="openPolicy">
+      <text>隐私政策</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="footer">
+    <text>© 2026 熊谷缘咖啡馆
+技术支持 · 腾讯云开发</text>
+  </view>
+
+  <view class="modal-mask" wx:if="{{policySheet}}" catchtouchmove="onModalNoop" bindtap="closePolicy">
+    <view class="modal-box" catchtouchmove="onModalNoop" catchtap="onModalNoop">
+      <view class="modal-title">{{policyType==='agreement'?'用户协议':'隐私政策'}}</view>
+      <scroll-view scroll-y class="policy-content">
+        <rich-text nodes="{{policyHtml}}"></rich-text>
+      </scroll-view>
+      <view class="modal-btns">
+        <view class="modal-btn-ok" bindtap="closePolicy">我知道了</view>
+      </view>
+    </view>
+  </view>
+</view>

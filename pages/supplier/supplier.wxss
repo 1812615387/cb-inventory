@@ -1,0 +1,66 @@
+.add-row { display: flex; align-items: center; gap: 16rpx; margin-bottom: 24rpx; padding: 24rpx; background: #FFFFFF; border-radius: 24rpx; box-shadow: 0 6rpx 24rpx rgba(61, 56, 51, 0.08), 0 2rpx 6rpx rgba(61, 56, 51, 0.04); }
+.add-input { flex: 1; background: rgba(237, 235, 230, 0.50); border-radius: 16rpx; padding: 22rpx; font-size: 28rpx; color: #3E3833; }
+.add-btn { flex: 0 0 auto; margin: 0; padding: 22rpx 40rpx; font-size: 28rpx; }
+
+.sup-list { background: #FFFFFF; border-radius: 24rpx; padding: 8rpx 32rpx; margin-bottom: 32rpx; box-shadow: 0 6rpx 24rpx rgba(61, 56, 51, 0.08), 0 2rpx 6rpx rgba(61, 56, 51, 0.04); }
+.sup-row { display: flex; align-items: center; padding: 28rpx 0; border-bottom: 1rpx solid #F0EDE7; }
+.sup-row:last-child { border-bottom: none; }
+.sup-row.sel-mode { padding: 24rpx 0; }
+.sup-check { margin-right: 20rpx; display: flex; align-items: center; }
+.check-circle { width: 44rpx; height: 44rpx; border-radius: 50%; border: 2rpx solid #C8C3BD; display: flex; align-items: center; justify-content: center; font-size: 24rpx; color: transparent; background: #FFFFFF; }
+.check-circle.checked { border-color: #2F5D50; background: #2F5D50; color: #FFFFFF; }
+.sup-name { flex: 1; min-width: 0; font-size: 30rpx; font-weight: 600; color: #3E3833; }
+.sup-actions { flex-shrink: 0; margin-left: 16rpx; }
+.sup-del { font-size: 26rpx; color: #B23B2E; background: rgba(240,228,228,0.65); padding: 12rpx 28rpx; border-radius: 999rpx; font-weight: 600; }
+.sup-del:active { opacity: 0.7; }
+
+.bottom-ops { position: fixed; left: 0; right: 0; bottom: 0; padding: 16rpx 32rpx calc(16rpx + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); -webkit-backdrop-filter: blur(24rpx); backdrop-filter: blur(24rpx); box-shadow: 0 -8rpx 32rpx rgba(61,56,51,0.08); z-index: 1000; display: flex; align-items: center; gap: 20rpx; }
+.bottom-ops .ops-info { flex: 1; min-width: 0; font-size: 26rpx; color: #6B6B66; }
+.bottom-ops .ops-info .ops-count { font-weight: 700; color: #1F1F1F; }
+.bottom-ops .btn { flex: 1; min-width: 0; margin: 0; padding: 20rpx 0; font-size: 28rpx; }
+
+.tip { font-size: 24rpx; color: #6B6B66; background: #FFFFFF; padding: 24rpx 32rpx; border-radius: 24rpx; box-shadow: 0 6rpx 24rpx rgba(61, 56, 51, 0.08), 0 2rpx 6rpx rgba(61, 56, 51, 0.04); }
+
+/* ===== 主题跟随：供货商页专属类隔离，防刷新时白块 / 科技主题下刺眼白 ===== */
+.theme-minimal .supplier-page { background: #F5F7FA; }
+.theme-minimal .add-row { background: #FFFFFF; border-color: #E0E6EE; box-shadow: none; }
+.theme-minimal .add-input { background: #FFFFFF; color: #212121; border-color: #E0E0E0; }
+.theme-minimal .sup-list { background: #FFFFFF; border-color: #E0E6EE; box-shadow: none; }
+.theme-minimal .sup-row { border-bottom-color: #F0F0F0; }
+.theme-minimal .sup-name { color: #212121; }
+.theme-minimal .sup-del { color: #D32F2F; background: #FFEBEE; }
+.theme-minimal .check-circle { border-color: #E0E6EE; background: #FFFFFF; }
+.theme-minimal .check-circle.checked { background: #1565C0; border-color: #1565C0; }
+.theme-minimal .bottom-ops { background: #FFFFFF; }
+.theme-minimal .bottom-ops .ops-info { color: #616161; }
+.theme-minimal .bottom-ops .ops-info .ops-count { color: #212121; }
+.theme-minimal .tip { background: #FFFFFF; color: #616161; }
+
+.theme-tech .supplier-page { background: #0F0F1E; }
+.theme-tech .add-row { background: #1A1A2E; border-color: rgba(41,121,255,0.25); box-shadow: 0 4rpx 24rpx rgba(41,121,255,0.15); }
+.theme-tech .add-input { background: #232348; color: #FFFFFF; border-color: rgba(41,121,255,0.25); }
+.theme-tech .sup-list { background: #1A1A2E; border-color: rgba(41,121,255,0.25); box-shadow: 0 4rpx 24rpx rgba(41,121,255,0.15); }
+.theme-tech .sup-row { border-bottom-color: rgba(41,121,255,0.25); }
+.theme-tech .sup-name { color: #FFFFFF; }
+.theme-tech .sup-del { color: #FF5252; background: rgba(244,67,54,0.18); }
+.theme-tech .check-circle { border-color: rgba(41,121,255,0.25); background: #1A1A2E; }
+.theme-tech .check-circle.checked { background: #1E5FDB; border-color: #1E5FDB; }
+.theme-tech .bottom-ops { background: #1A1A2E; }
+.theme-tech .bottom-ops .ops-info { color: #9E9E9E; }
+.theme-tech .bottom-ops .ops-info .ops-count { color: #FFFFFF; }
+.theme-tech .tip { background: #1A1A2E; color: #BDBDBD; }
+
+/* ===== 莫兰迪橙主题跟随 ===== */
+.theme-morandi .supplier-page { background: #F5EFE9; }
+.theme-morandi .add-row { background: #FFFFFF; border-color: rgba(196,176,158,0.45); box-shadow: 0 6rpx 24rpx rgba(126,107,89,0.08), 0 2rpx 6rpx rgba(126,107,89,0.04); }
+.theme-morandi .add-input { background: #FFFFFF; color: #3E3833; border-color: rgba(196,176,158,0.45); }
+.theme-morandi .sup-list { background: #FFFFFF; border-color: rgba(196,176,158,0.45); box-shadow: 0 6rpx 24rpx rgba(126,107,89,0.08), 0 2rpx 6rpx rgba(126,107,89,0.04); }
+.theme-morandi .sup-row { border-bottom-color: rgba(196,176,158,0.30); }
+.theme-morandi .sup-name { color: #3E3833; }
+.theme-morandi .sup-del { color: #B25E4E; background: rgba(192,113,94,0.16); }
+.theme-morandi .check-circle { border-color: rgba(196,176,158,0.45); background: #FFFFFF; }
+.theme-morandi .check-circle.checked { background: #C08A5E; border-color: #C08A5E; }
+.theme-morandi .bottom-ops { background: #FFFFFF; }
+.theme-morandi .bottom-ops .ops-info { color: #8A837B; }
+.theme-morandi .bottom-ops .ops-info .ops-count { color: #3E3833; }
+.theme-morandi .tip { background: #FFFFFF; color: #8A837B; }

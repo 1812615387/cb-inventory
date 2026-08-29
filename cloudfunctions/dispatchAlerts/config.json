@@ -1,0 +1,5 @@
+{
+  "triggers": [
+    { "name": "dispatch", "type": "timer", "config": "0 */10 * * * * *" }
+  ]
+}

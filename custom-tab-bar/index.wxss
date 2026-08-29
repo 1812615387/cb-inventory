@@ -1,0 +1,51 @@
+/* custom-tab-bar 自定义底部导航 */
+.tab-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  background: #ffffff;
+  border-top: 1rpx solid rgba(0, 0, 0, 0.08);
+  /* 适配 iPhone 底部安全区（小白条） */
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 999;
+}
+/* 由页面控制显隐（自定义 tabBar 不受 wx.hideTabBar 影响） */
+.tab-bar.hidden { display: none; }
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;   /* 图标在上、文字在下的垂直布局 */
+  align-items: center;      /* 水平居中对齐 */
+  justify-content: center;
+  height: 110rpx;
+  gap: 4rpx;
+}
+
+.tab-item:active {
+  opacity: 0.7;
+}
+
+.tab-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.tab-text {
+  font-size: 20rpx;
+  line-height: 28rpx;
+}
+
+/* ===== 主题跟随 ===== */
+.theme-minimal.tab-bar { background: #FFFFFF; border-top-color: #E0E6EE; }
+.theme-tech.tab-bar {
+  background: #0F0F1E;
+  border-top-color: rgba(41, 121, 255, 0.25);
+}
+
+.theme-morandi.tab-bar {
+  background: #F5EFE9;
+  border-top: none;
+}

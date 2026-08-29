@@ -1,0 +1,62 @@
+.help-page { padding: 24rpx; min-height: 100vh; box-sizing: border-box; }
+.section-title { font-size: 30rpx; font-weight: 600; color: #3E3833; margin-bottom: 24rpx; }
+.contact-card { padding: 24rpx; margin-bottom: 24rpx; }
+.contact-name { font-size: 32rpx; font-weight: 600; color: #3E3833; }
+.contact-loc { font-size: 26rpx; color: #6B6B66; margin-top: 6rpx; }
+.wx-row { display: flex; align-items: center; margin-top: 24rpx; padding: 18rpx 20rpx; background: #F6F2ED; border-radius: 16rpx; }
+.wx-label { font-size: 26rpx; color: #6B6B66; margin-right: 16rpx; flex-shrink: 0; }
+.wx-value { flex: 1; min-width: 0; font-size: 30rpx; font-weight: 700; color: #3E3833; }
+.wx-copy { font-size: 26rpx; color: #2F5D50; font-weight: 600; padding: 6rpx 20rpx; border: 2rpx solid #2F5D50; border-radius: 999rpx; flex-shrink: 0; }
+.contact-tip { font-size: 24rpx; color: #A8A39C; margin-top: 16rpx; line-height: 1.6; }
+.faq-card { padding: 24rpx; margin-bottom: 24rpx; }
+.faq-item { border-bottom: 1rpx solid #F0EBE5; padding: 20rpx 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-q { display: flex; align-items: flex-start; }
+.faq-dot { width: 40rpx; height: 40rpx; border-radius: 50%; background: #2F5D50; color: #FFFFFF; font-size: 22rpx; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-right: 16rpx; }
+.faq-text { flex: 1; font-size: 28rpx; color: #3E3833; line-height: 1.5; min-width: 0; }
+.faq-arrow { font-size: 32rpx; color: #A8A39C; margin-left: 12rpx; transition: transform 0.2s; }
+.faq-arrow.open { transform: rotate(90deg); }
+.faq-a { margin-top: 16rpx; margin-left: 56rpx; font-size: 26rpx; color: #6B6B66; line-height: 1.6; }
+.feedback-card { padding: 24rpx; }
+.feedback-textarea { width: 100%; height: 200rpx; background: #FFFFFF; border: 2rpx solid #E3DED7; border-radius: 16rpx; padding: 20rpx; box-sizing: border-box; font-size: 28rpx; color: #1F1F1F; margin-bottom: 24rpx; }
+.ph { color: #A8A39C; }
+
+/* 主题适配 */
+.theme-minimal .section-title,
+.theme-minimal .contact-name,
+.theme-minimal .faq-text { color: #202124; }
+.theme-minimal .contact-loc,
+.theme-minimal .contact-tip,
+.theme-minimal .faq-a,
+.theme-minimal .qr-placeholder-tip { color: #5F6368; }
+.theme-minimal .faq-dot { background: #1565C0; }
+.theme-minimal .feedback-textarea { background: #FFFFFF; border-color: #E8EAED; color: #202124; }
+.theme-minimal .qr-placeholder { background: #E8F0FE; }
+.theme-minimal .qr-placeholder-text { color: #202124; }
+
+.theme-tech .section-title,
+.theme-tech .contact-name,
+.theme-tech .faq-text { color: #E8E8F0; }
+.theme-tech .contact-loc,
+.theme-tech .contact-tip,
+.theme-tech .faq-a,
+.theme-tech .qr-placeholder-tip { color: #8A8AA3; }
+.theme-tech .faq-dot { background: #1E5FDB; }
+.theme-tech .feedback-textarea { background: #1A1A2E; border-color: #2A2A45; color: #E8E8F0; }
+.theme-tech .qr-placeholder { background: #161625; }
+.theme-tech .qr-placeholder-text { color: #E8E8F0; }
+
+/* ===== 莫兰迪橙主题跟随 ===== */
+.theme-morandi .section-title,
+.theme-morandi .contact-name,
+.theme-morandi .faq-text { color: #3E3833; }
+.theme-morandi .contact-loc,
+.theme-morandi .contact-tip,
+.theme-morandi .faq-a,
+.theme-morandi .qr-placeholder-tip { color: #8A837B; }
+.theme-morandi .faq-dot { background: #C08A5E; }
+.theme-morandi .feedback-textarea { background: #FFFFFF; border-color: rgba(196,176,158,0.45); color: #3E3833; }
+.theme-morandi .qr-placeholder { background: rgba(196,176,158,0.20); }
+.theme-morandi .qr-placeholder-text { color: #3E3833; }
+
+

@@ -1,0 +1,71 @@
+.about-page { padding: 40rpx 24rpx; min-height: 100vh; box-sizing: border-box; }
+.brand { display: flex; flex-direction: column; align-items: center; margin-bottom: 40rpx; }
+.brand-logo { width: 144rpx; height: 144rpx; border-radius: 32rpx; background: #F5EEE6; display: flex; align-items: center; justify-content: center; font-size: 80rpx; margin-bottom: 20rpx; box-shadow: 0 8rpx 24rpx rgba(176, 125, 43, 0.25); }
+.brand-name { font-size: 40rpx; font-weight: 700; color: #3E3833; }
+.brand-sub { font-size: 26rpx; color: #6B6B66; margin-top: 8rpx; }
+.version { font-size: 22rpx; color: #A8A39C; margin-top: 12rpx; padding: 4rpx 16rpx; background: #FFFFFF; border-radius: 12rpx; }
+.intro-card { padding: 24rpx; margin-bottom: 24rpx; }
+.section-title { font-size: 30rpx; font-weight: 600; color: #3E3833; margin-bottom: 24rpx; }
+.feature-list { display: flex; flex-direction: column; }
+.feature-item { display: flex; align-items: flex-start; padding: 20rpx 0; border-bottom: 1rpx solid #F0EBE5; }
+.feature-item:last-child { border-bottom: none; }
+.feature-icon { font-size: 44rpx; margin-right: 20rpx; line-height: 1; }
+.feature-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.feature-name { font-size: 28rpx; font-weight: 500; color: #3E3833; }
+.feature-desc { font-size: 24rpx; color: #6B6B66; margin-top: 4rpx; }
+.links-card { padding: 0 24rpx; }
+.link-row { display: flex; justify-content: space-between; align-items: center; min-height: 96rpx; border-bottom: 1rpx solid #F0EBE5; font-size: 28rpx; color: #3E3833; }
+.link-row:last-child { border-bottom: none; }
+.link-row:active { opacity: 0.7; }
+.arrow { font-size: 32rpx; color: #A8A39C; }
+.footer { margin-top: 48rpx; text-align: center; font-size: 22rpx; color: #A8A39C; line-height: 1.8; white-space: pre-line; }
+
+.modal-mask { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.modal-box { width: 84%; max-width: 640rpx; background: #FFFFFF; border-radius: 24rpx; padding: 32rpx; box-sizing: border-box; }
+.modal-title { font-size: 32rpx; font-weight: 600; color: #3E3833; text-align: center; margin-bottom: 24rpx; }
+.policy-content { max-height: 50vh; }
+.modal-btns { display: flex; justify-content: center; margin-top: 24rpx; }
+.modal-btn-ok { padding: 16rpx 48rpx; border-radius: 32rpx; background: #2F5D50; color: #FFFFFF; font-size: 28rpx; }
+
+/* 主题适配 */
+.theme-minimal .brand-name,
+.theme-minimal .section-title,
+.theme-minimal .feature-name,
+.theme-minimal .link-row,
+.theme-minimal .modal-title { color: #202124; }
+.theme-minimal .brand-sub,
+.theme-minimal .feature-desc,
+.theme-minimal .arrow,
+.theme-minimal .footer,
+.theme-minimal .version { color: #5F6368; }
+.theme-minimal .brand-logo { background: #E8F0FE; }
+.theme-minimal .modal-btn-ok { background: #1565C0; }
+
+.theme-tech .brand-name,
+.theme-tech .section-title,
+.theme-tech .feature-name,
+.theme-tech .link-row,
+.theme-tech .modal-title { color: #E8E8F0; }
+.theme-tech .brand-sub,
+.theme-tech .feature-desc,
+.theme-tech .arrow,
+.theme-tech .footer,
+.theme-tech .version { color: #8A8AA3; }
+.theme-tech .brand-logo { background: #1A1A2E; }
+.theme-tech .modal-btn-ok { background: #1E5FDB; }
+
+/* ===== 莫兰迪橙主题跟随 ===== */
+.theme-morandi .brand-name,
+.theme-morandi .section-title,
+.theme-morandi .feature-name,
+.theme-morandi .link-row,
+.theme-morandi .modal-title { color: #3E3833; }
+.theme-morandi .brand-sub,
+.theme-morandi .feature-desc,
+.theme-morandi .arrow,
+.theme-morandi .footer,
+.theme-morandi .version { color: #8A837B; }
+.theme-morandi .brand-logo { background: rgba(192,138,94,0.16); }
+.theme-morandi .modal-btn-ok { background: #C08A5E; }
+
+

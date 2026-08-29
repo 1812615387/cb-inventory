@@ -1,0 +1,182 @@
+/* 批量选择时给底部固定操作栏预留空间 */
+.page.selecting-pad { padding-bottom: calc(32rpx + 200rpx + env(safe-area-inset-bottom)); }
+
+/* 原料管理页 - 莫兰迪主题 */
+
+.value-card { display: flex; align-items: center; gap: 32rpx; background: #FFFFFF; border-radius: 24rpx; padding: 32rpx; margin-bottom: 32rpx; box-shadow: 0 6rpx 24rpx rgba(61, 56, 51, 0.08), 0 2rpx 6rpx rgba(61, 56, 51, 0.04); }
+.value-icon { width: 88rpx; height: 88rpx; border-radius: 16rpx; display: flex; align-items: center; justify-content: center; font-size: 44rpx; font-weight: 700; flex-shrink: 0; }
+.value-main { flex: 1; min-width: 0; }
+.value-num { font-size: 48rpx; font-weight: 700; color: #3E3833; }
+.value-label { font-size: 24rpx; color: #6B6B66; }
+
+.cat-pills { white-space: nowrap; margin-bottom: 32rpx; }
+.pill { display: inline-block; padding: 12rpx 28rpx; margin-right: 16rpx; background: #FFFFFF; border-radius: 999rpx; font-size: 24rpx; color: #6B6B66; border: 2rpx solid #E3DED7; }
+.pill.active { background: #2F5D50; color: #fff; border-color: #2F5D50; }
+.pill:active { opacity: 0.85; }
+
+.sku-card { display: flex; align-items: center; gap: 16rpx; background: #FFFFFF; border-radius: 24rpx; padding: 32rpx; margin-bottom: 32rpx; box-shadow: 0 6rpx 24rpx rgba(61, 56, 51, 0.08), 0 2rpx 6rpx rgba(61, 56, 51, 0.04); }
+.sku-card:active { box-shadow: 0 12rpx 36rpx rgba(61, 56, 51, 0.10), 0 4rpx 10rpx rgba(61, 56, 51, 0.06); }
+.sku-main { flex: 1; min-width: 0; }
+.sku-header { display: flex; align-items: center; gap: 16rpx; margin-bottom: 8rpx; }
+.sku-name { font-size: 32rpx; font-weight: 700; color: #3E3833; }
+.sku-meta { display: flex; align-items: center; gap: 12rpx; font-size: 24rpx; color: #6B6B66; margin-bottom: 8rpx; flex-wrap: wrap; }
+.sku-meta-sep { color: #B5AFA8; }
+.sku-stock { font-weight: 500; }
+.sku-safe-inline { color: #6B6B66; }
+.sku-bottom { display: flex; gap: 32rpx; font-size: 24rpx; margin-top: 16rpx; padding-top: 16rpx; border-top: 1rpx solid rgba(138,131,123,0.12); }
+.sku-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10rpx; }
+.sku-col-left { justify-content: center; }
+.sku-col-right { align-items: flex-end; text-align: right; }
+.sku-col text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.4; }
+.sku-price { color: #2F5D50; font-weight: 600; }
+.sku-safe { color: #6B6B66; }
+.sku-shelf { color: #B23B2E; font-weight: 600; }
+.sku-expiry { color: #C0492B; font-weight: 600; }
+.sku-conv { color: #2F5D50; font-weight: 600; }
+.sku-empty { color: #B5AFA8; font-weight: 400; }
+
+/* 新增/编辑弹层：保质期输入与单位 */
+.field-input.shelf-input { flex: 1; margin-right: 16rpx; }
+.picker-box.shelf-unit { min-width: 80rpx; text-align: center; }
+.sku-arrow { font-size: 48rpx; color: #A8A39C; font-weight: 700; }
+
+.sheet-actions { display: flex; gap: 16rpx; margin-top: 16rpx; }
+.sheet-actions .btn { flex: 1; }
+
+/* 原料图片上传（可选），与名称同行 */
+.name-img-row { display: flex; align-items: flex-end; gap: 20rpx; }
+.name-img-row .name-field { flex: 1; min-width: 0; margin-bottom: 0; }
+.name-img-row .img-upload { margin-bottom: 0; flex-shrink: 0; }
+.img-preview { position: relative; width: 120rpx; height: 120rpx; border-radius: 18rpx; overflow: hidden; }
+.img-thumb { width: 100%; height: 100%; display: block; }
+.img-del { position: absolute; top: 4rpx; right: 4rpx; width: 36rpx; height: 36rpx; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; font-size: 24rpx; line-height: 36rpx; text-align: center; }
+.img-add { width: 120rpx; height: 120rpx; border-radius: 18rpx; border: 2rpx dashed #C9C2BA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4rpx; background: rgba(244,243,240,0.5); }
+.img-add-ico { font-size: 40rpx; color: #B5AFA8; line-height: 1; }
+.img-add-txt { font-size: 20rpx; color: #A8A39C; }
+
+/* 多选勾选 + 批量工具条 + 底部操作栏 + 批量改分类 */
+.sku-check { flex-shrink: 0; }
+.sku-card.sel-mode { cursor: pointer; }
+.check-circle { width: 48rpx; height: 48rpx; border-radius: 50%; border: 4rpx solid #DDD5CC; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 28rpx; color: #fff; background: #fff; }
+.check-circle.checked { background: #2F5D50; border-color: #2F5D50; }
+
+.batch-bar { display: flex; align-items: center; justify-content: space-between; padding: 16rpx 4rpx; margin-bottom: 16rpx; }
+.batch-bar .bb-left { display: flex; align-items: center; gap: 24rpx; font-size: 26rpx; color: #1F1F1F; }
+.batch-bar .bb-link { color: #2F5D50; font-weight: 600; }
+.cat-pills { white-space: nowrap; padding: 0 0 24rpx; }
+.pill { display: inline-block; padding: 12rpx 28rpx; border-radius: 999rpx; background: #FFFFFF; color: #6B6B66; font-size: 24rpx; margin-right: 16rpx; box-shadow: 0 2rpx 8rpx rgba(61,56,51,0.05); }
+.pill.active { background: #2F5D50; color: #FFFFFF; }
+.batch-textarea { width: 100%; min-height: 240rpx; padding: 20rpx; box-sizing: border-box; border-radius: 16rpx; border: 1rpx solid rgba(138,131,123,0.25); font-size: 28rpx; color: #1F1F1F; background: #FFFFFF; line-height: 1.6; }
+.bottom-ops { position: fixed; left: 0; right: 0; bottom: 0; padding: 16rpx 32rpx calc(16rpx + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); -webkit-backdrop-filter: blur(24rpx); backdrop-filter: blur(24rpx); box-shadow: 0 -8rpx 32rpx rgba(61,56,51,0.08); z-index: 1000; display: flex; align-items: center; gap: 20rpx; }
+.bottom-ops .ops-info { flex: 1; min-width: 0; font-size: 26rpx; color: #6B6B66; }
+.bottom-ops .ops-info .ops-count { font-weight: 700; color: #1F1F1F; }
+.bottom-ops .btn { flex: 1; min-width: 0; margin: 0; padding: 20rpx 0; font-size: 28rpx; }
+.bottom-ops .btn.single { flex: 0 0 auto; padding: 20rpx 40rpx; }
+
+.cat-grid { display: flex; flex-wrap: wrap; gap: 16rpx; margin-bottom: 16rpx; }
+.cat-opt { padding: 16rpx 32rpx; background: #F4F3F0; border-radius: 16rpx; font-size: 28rpx; color: #3E3833; border: 2rpx solid transparent; }
+.cat-opt.active { background: #2F5D50; color: #fff; }
+
+/* ===== 主题跟随：原料页专属类隔离 ===== */
+.theme-minimal .sku-card { background: #FFFFFF; }
+.theme-minimal .sku-name { color: #212121; }
+.theme-minimal .sku-price { color: #1565C0; }
+.theme-minimal .sku-safe { color: #616161; }
+.theme-minimal .sku-shelf { color: #E53935; }
+.theme-minimal .sku-expiry { color: #D32F2F; }
+.theme-minimal .sku-empty { color: #BDBDBD; }
+.theme-minimal .sku-arrow { color: #B0BEC5; }
+.theme-minimal .sku-stock { color: #616161; }
+.theme-minimal .pill { background: #F5F7FA; color: #616161; border-color: #E0E6EE; }
+.theme-minimal .pill.active { background: #1565C0; color: #fff; border-color: #1565C0; }
+.theme-minimal .cat-opt { background: #F5F7FA; color: #212121; }
+.theme-minimal .cat-opt.active { background: #1565C0; color: #fff; border-color: #1565C0; }
+.theme-minimal .sku-check .check-circle { border-color: #E0E6EE; }
+.theme-minimal .sku-check .check-circle.checked { background: #1565C0; border-color: #1565C0; }
+.theme-minimal .batch-bar .bb-link { color: #1565C0; }
+.theme-minimal .batch-textarea { background: #FFFFFF; border-color: #E0E0E0; color: #212121; }
+.theme-minimal .bottom-ops { background: #FFFFFF; }
+.theme-minimal .bottom-ops .ops-info { color: #616161; }
+.theme-minimal .bottom-ops .ops-info .ops-count { color: #212121; }
+.theme-minimal .field-input.shelf-input,
+.theme-minimal .picker-box.shelf-unit { background: #FFFFFF; color: #212121; border-color: #E0E6EE; }
+
+.theme-tech .sku-card { background: #1A1A2E; }
+.theme-tech .sku-name { color: #FFFFFF; }
+.theme-tech .sku-price { color: #4FC3F7; }
+.theme-tech .sku-safe { color: #9E9E9E; }
+.theme-tech .sku-shelf { color: #FF5252; }
+.theme-tech .sku-expiry { color: #FF8A65; }
+.theme-tech .sku-empty { color: #6B6B6B; }
+.theme-tech .sku-arrow { color: #546E7A; }
+.theme-tech .sku-stock { color: #9E9E9E; }
+.theme-tech .pill { background: #232348; color: #BDBDBD; border-color: rgba(41,121,255,0.25); }
+.theme-tech .pill.active { background: rgba(41,121,255,0.25); color: #4FC3F7; border-color: rgba(41,121,255,0.25); }
+.theme-tech .cat-opt { background: #232348; color: #FFFFFF; }
+.theme-tech .cat-opt.active { background: rgba(41,121,255,0.25); color: #4FC3F7; }
+.theme-tech .sku-check .check-circle { border-color: rgba(41,121,255,0.25); background: #1A1A2E; }
+.theme-tech .sku-check .check-circle.checked { background: #1E5FDB; border-color: #1E5FDB; }
+.theme-tech .batch-bar .bb-link { color: #4FC3F7; }
+.theme-tech .batch-textarea { background: #232348; border-color: rgba(41,121,255,0.25); color: #FFFFFF; }
+.theme-tech .bottom-ops { background: #1A1A2E; }
+.theme-tech .bottom-ops .ops-info { color: #9E9E9E; }
+.theme-tech .bottom-ops .ops-info .ops-count { color: #FFFFFF; }
+.theme-tech .field-input.shelf-input,
+.theme-tech .picker-box.shelf-unit { background: #232348; color: #FFFFFF; border-color: rgba(41,121,255,0.25); }
+
+/* —— 莫兰迪橙 —— */
+.theme-morandi .sku-card { background: #FFFFFF; }
+.theme-morandi .sku-name { color: #3E3833; }
+.theme-morandi .sku-price { color: #C08A5E; }
+.theme-morandi .sku-safe { color: #8A837B; }
+.theme-morandi .sku-shelf { color: #B25E4E; }
+.theme-morandi .sku-expiry { color: #A9744B; }
+.theme-morandi .sku-empty { color: #A89C8E; }
+.theme-morandi .sku-arrow { color: #A89C8E; }
+.theme-morandi .sku-stock { color: #8A837B; }
+.theme-morandi .pill { background: rgba(196,176,158,0.30); color: #8A837B; border-color: rgba(196,176,158,0.45); }
+.theme-morandi .pill.active { background: #C08A5E; color: #fff; border-color: #C08A5E; }
+.theme-morandi .cat-opt { background: rgba(196,176,158,0.30); color: #3E3833; }
+.theme-morandi .cat-opt.active { background: #C08A5E; color: #fff; border-color: #C08A5E; }
+.theme-morandi .sku-check .check-circle { border-color: rgba(196,176,158,0.45); }
+.theme-morandi .sku-check .check-circle.checked { background: #C08A5E; border-color: #C08A5E; }
+.theme-morandi .batch-bar .bb-link { color: #C08A5E; }
+.theme-morandi .batch-textarea { background: #FFFFFF; border-color: rgba(196,176,158,0.45); color: #3E3833; }
+.theme-morandi .bottom-ops { background: #FFFFFF; }
+.theme-morandi .bottom-ops .ops-info { color: #8A837B; }
+.theme-morandi .bottom-ops .ops-info .ops-count { color: #3E3833; }
+.theme-morandi .field-input.shelf-input,
+.theme-morandi .picker-box.shelf-unit { background: #FFFFFF; color: #3E3833; border-color: rgba(196,176,158,0.45); }
+
+/* ===== 供货商选择弹层 ===== */
+.sup-search { display: flex; align-items: center; background: #F4F3F0; border: 2rpx solid rgba(138,131,123,0.2); border-radius: 16rpx; padding: 16rpx 24rpx; margin-bottom: 24rpx; }
+.sup-search-ico { font-size: 28rpx; margin-right: 16rpx; }
+.sup-search-input { flex: 1; font-size: 28rpx; color: #1F1F1F; }
+.sup-list { max-height: 44vh; margin-bottom: 16rpx; }
+.sup-empty { text-align: center; color: #6B6B66; font-size: 26rpx; padding: 60rpx 0; }
+.sup-item { display: flex; align-items: center; justify-content: space-between; padding: 26rpx 24rpx; background: #FFFFFF; border: 2rpx solid rgba(138,131,123,0.2); border-radius: 16rpx; margin-bottom: 16rpx; }
+.sup-item.active { border-color: #2F5D50; background: rgba(47,93,80,0.06); }
+.sup-name { font-size: 28rpx; color: #3E3833; }
+.sup-check { color: #2F5D50; font-weight: 700; font-size: 36rpx; }
+.mt { margin-top: 16rpx; }
+
+.theme-minimal .sup-search { background: #F5F7FA; border-color: #E0E6EE; }
+.theme-minimal .sup-search-input { color: #212121; }
+.theme-minimal .sup-item { background: #FFFFFF; border-color: #E0E6EE; }
+.theme-minimal .sup-item.active { border-color: #1565C0; background: rgba(21,101,192,0.06); }
+.theme-minimal .sup-name { color: #212121; }
+.theme-minimal .sup-check { color: #1565C0; }
+
+.theme-tech .sup-search { background: #232348; border-color: rgba(41,121,255,0.25); }
+.theme-tech .sup-search-input { color: #FFFFFF; }
+.theme-tech .sup-item { background: #1A1A2E; border-color: rgba(41,121,255,0.25); }
+.theme-tech .sup-item.active { border-color: #1E5FDB; background: rgba(41,121,255,0.12); }
+.theme-tech .sup-name { color: #FFFFFF; }
+.theme-tech .sup-check { color: #4FC3F7; }
+
+.theme-morandi .sup-search { background: rgba(196,176,158,0.20); border-color: rgba(196,176,158,0.45); }
+.theme-morandi .sup-search-input { color: #3E3833; }
+.theme-morandi .sup-item { background: #FFFFFF; border-color: rgba(196,176,158,0.45); }
+.theme-morandi .sup-item.active { border-color: #C08A5E; background: rgba(192,138,94,0.08); }
+.theme-morandi .sup-name { color: #3E3833; }
+.theme-morandi .sup-check { color: #C08A5E; }

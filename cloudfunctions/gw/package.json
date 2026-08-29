@@ -1,0 +1,9 @@
+{
+  "name": "gw",
+  "version": "1.0.0",
+  "description": "统一 HTTP 网关：转发云函数调用 / 上传文件",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

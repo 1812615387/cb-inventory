@@ -1,0 +1,144 @@
+<view class="page page-pb {{themeClass}}">
+  <view class="appbar">
+    <view class="appbar-title">{{isEdit?'编辑配方':'新增配方'}}</view>
+  </view>
+
+  <!-- 基础信息 -->
+  <view class="card">
+    <view class="card-title">基础信息</view>
+    <view class="field-row name-img-row">
+      <view class="field name-field">
+        <view class="field-label">产品名称</view>
+        <input type="text" class="field-input" value="{{productName}}" placeholder="如：拿铁咖啡" bindinput="onProduct"/>
+      </view>
+      <!-- 配方图片（可选上传） -->
+      <view class="img-upload">
+        <view wx:if="{{imagePath || imageFileID}}" class="img-preview" bindtap="onChooseImage">
+          <image class="img-thumb" src="{{imagePath || imageFileID}}" mode="aspectFill"/>
+          <view class="img-del" catchtap="removeImage">×</view>
+        </view>
+        <view wx:else class="img-add" bindtap="onChooseImage">
+          <text class="img-add-ico">＋</text>
+          <text class="img-add-txt">上传</text>
+        </view>
+      </view>
+    </view>
+    <view class="field">
+      <view class="field-label">分类</view>
+      <view class="picker-row">
+        <picker mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategory">
+          <view class="picker-box">{{categories[categoryIndex] || '请选择'}}</view>
+        </picker>
+        <view class="picker-extra" bindtap="addCategory">+ 新建</view>
+      </view>
+    </view>
+    <view class="field">
+      <view class="field-label">规格（每个规格独立原料与售价）</view>
+      <view class="spec-list">
+        <view wx:for="{{specs}}" wx:key="index" class="spec-row">
+          <input type="text" class="spec-name" value="{{item.name}}" placeholder="规格名" data-idx="{{index}}" bindinput="onSpecName"/>
+          <view class="spec-price-wrap">
+            <text class="spec-yen">¥</text>
+            <input type="digit" class="spec-price" value="{{item.salePrice}}" placeholder="售价" data-idx="{{index}}" bindinput="onSpecPrice"/>
+          </view>
+          <view wx:if="{{specs.length > 1}}" class="spec-del" catchtap="removeSpec" data-idx="{{index}}">×</view>
+        </view>
+        <view class="spec-add" bindtap="addSpec">+ 新增规格</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 原料清单 -->
+  <view class="card">
+    <view class="card-title-row">
+      <view class="card-title">原料清单</view>
+      <view class="card-sub">{{itemCount}} 种</view>
+    </view>
+
+    <scroll-view wx:if="{{specs.length > 1}}" scroll-x class="spec-tabs">
+      <view wx:for="{{specs}}" wx:key="index" class="spec-tab {{activeSpec===index?'active':''}}" data-idx="{{index}}" bindtap="switchSpec">{{item.name}}</view>
+    </scroll-view>
+    <view class="spec-current">当前编辑：{{specs[activeSpec].name}}</view>
+
+    <view wx:for="{{items}}" wx:key="index" class="ingredient-card">
+      <view class="ingredient-top">
+        <view class="ingredient-info">
+          <view class="ingredient-name">{{item.skuName || '未知原料'}}</view>
+          <view class="ingredient-unit">单位：{{item.unit || '件'}}</view>
+        </view>
+        <view class="ingredient-right">
+          <view class="ingredient-amount">
+            <input type="digit" class="amount-input" value="{{item.amount}}" placeholder="用量" data-idx="{{index}}" bindinput="onAmount"/>
+            <text class="unit-label">{{item.baseAmount>0?(item.baseUnit || item.unit || 'g'):(item.unit || item.baseUnit || 'g')}}</text>
+          </view>
+          <view class="ingredient-remove" bindtap="removeItem" data-idx="{{index}}">×</view>
+        </view>
+      </view>
+      <view class="ingredient-conv" wx:if="{{item.baseAmount > 0 && item.amount}}">≈ {{item.stockAmount}}{{item.unit}}（{{item.amount}}{{item.baseUnit}}）</view>
+    </view>
+
+    <view wx:if="{{itemCount===0}}" class="empty small">
+      <view class="empty-text">点击上方按钮添加原料</view>
+    </view>
+
+    <button class="btn ghost block" bindtap="addItem">+ 添加原料</button>
+  </view>
+
+  <!-- 成本汇总 -->
+  <view class="card">
+    <view class="card-title">各规格毛利</view>
+    <view class="spec-summary">
+      <view wx:for="{{specSummary}}" wx:key="index" class="ss-row">
+        <view class="ss-name">{{item.name}}</view>
+        <view class="ss-meta">售 ¥{{item.salePrice}} · 成本 ¥{{item.cost}}</view>
+        <view class="ss-profit">毛利 ¥{{item.profit}}（{{item.rate}}）</view>
+      </view>
+    </view>
+  </view>
+
+  <button class="btn primary block" bindtap="save" disabled="{{saving}}">
+    {{saving ? '保存中…' : '保存配方'}}
+  </button>
+</view>
+
+<!-- 新建分类弹层 -->
+<view wx:if="{{catSheet}}" class="mask {{themeClass}}" catchtouchmove="noop">
+  <view class="sheet" catchtouchmove="noop" >
+    <view class="sheet-title">新建分类</view>
+    <view class="sheet-close" bindtap="hideCatSheet">×</view>
+    <view class="sheet-body">
+      <input type="text" class="field-input" adjust-position="{{false}}" value="{{newCatName}}" placeholder="分类名称" bindinput="onNewCatName"/>
+    </view>
+    <view class="sheet-footer">
+      <button class="btn primary block mt" bindtap="saveNewCat">确认</button>
+      <button class="btn ghost block mt" bindtap="hideCatSheet">取消</button>
+    </view>
+  </view>
+</view>
+
+<!-- 选择原料弹层 -->
+<view wx:if="{{pickSheet}}" class="mask {{themeClass}}" catchtouchmove="noop">
+  <view class="sheet" catchtouchmove="noop" >
+    <view class="sheet-title">选择原料</view>
+    <view class="sheet-close" bindtap="hidePick">×</view>
+    <view class="sheet-body">
+      <view class="search-bar pick-search">
+        <text class="search-ico">🔍</text>
+        <input type="text" class="search-input" adjust-position="{{false}}" value="{{pickKeyword}}" placeholder="搜索原料名称..." confirm-type="search" bindinput="onPickKeyword"/>
+      </view>
+      <scroll-view scroll-y class="pick-list" style="max-height:520rpx;">
+        <view wx:for="{{pickFiltered}}" wx:key="_id" class="pick-item" bindtap="pickSku" data-id="{{item._id}}">
+          <view class="pick-name">{{item.name}}</view>
+          <view class="pick-meta">{{item.unit || '件'}} · 库存 {{item.quantity || 0}}</view>
+        </view>
+        <view wx:if="{{pickFiltered.length===0}}" class="pick-empty">
+          <view class="empty-text">未找到匹配原料</view>
+          <button class="btn primary" bindtap="goCreateSku">+ 新建原料</button>
+        </view>
+      </scroll-view>
+    </view>
+    <view class="sheet-footer">
+      <button class="btn ghost block mt" bindtap="hidePick">取消</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,131 @@
+<view class="page page-pb {{selecting?'selecting-pad':''}} {{themeClass}}">
+  <view class="appbar">
+    <view class="appbar-title">配方管理</view>
+    <view class="appbar-action add-action" bindtap="goAdd">+</view>
+  </view>
+
+  <!-- 搜索 -->
+  <view class="search-bar">
+    <text class="search-ico">🔍</text>
+    <input type="text" class="search-input" value="{{keyword}}" placeholder="搜索配方..." confirm-type="search" bindinput="onSearchInput" bindconfirm="onSearch"/>
+  </view>
+
+  <!-- 分类 -->
+  <scroll-view scroll-x enable-flex class="pill-list" show-scrollbar="{{false}}">
+    <view wx:for="{{categories}}" wx:key="*this" class="pill {{categoryFilter===item?'active':''}}" bindtap="filterCategory" data-cat="{{item}}">{{item}}</view>
+    <view class="pill cat-manage-pill" bindtap="goCategory">＋ 分类管理</view>
+  </scroll-view>
+
+  <!-- 批量工具条 -->
+  <view class="batch-bar">
+    <view class="bb-left">
+      <view class="bb-link" bindtap="enterSelect">{{selecting ? '完成' : '批量管理'}}</view>
+      <text wx:if="{{selecting}}">已选 {{selectedCount}} 项</text>
+    </view>
+    <view wx:if="{{selecting}}" class="bb-link" bindtap="selectAll">{{allSelected ? '取消全选' : '全选'}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty"><view class="empty-text">加载中…</view></view>
+
+  <block wx:elif="{{hasList}}">
+    <view class="recipe-grid">
+      <view wx:for="{{list}}" wx:key="_id" class="recipe-item" bindtap="{{selecting?'toggleSelect':''}}" data-id="{{item._id}}">
+        <view wx:if="{{selecting}}" class="recipe-check" catchtap="toggleSelect" data-id="{{item._id}}">
+          <view class="check-circle {{selected[item._id]?'checked':''}}">{{selected[item._id]?'✓':''}}</view>
+        </view>
+        <view class="recipe-img-wrap">
+          <image wx:if="{{item.imageUrl}}" class="recipe-img-img" src="{{item.imageUrl}}" mode="aspectFill"/>
+          <view wx:else class="recipe-img" style="background:{{item.bg}}">{{item.initial}}</view>
+          <view class="recipe-cat" wx:if="{{item.category}}">{{item.category}}</view>
+        </view>
+        <view class="recipe-body">
+          <view class="recipe-name-row">
+            <text class="recipe-name">{{item.productName || '未命名配方'}}</text>
+            <view class="recipe-cost-col" wx:if="{{!item.hasMultiSpec}}">
+              <view class="cost-badge">成本约 ¥{{item.cost}}</view>
+              <text wx:if="{{item.profitRate}}" class="recipe-margin">毛利率{{item.profitRate}}</text>
+              <text wx:else class="recipe-margin dim">未设售价</text>
+            </view>
+            <view wx:else class="multi-spec-tag">{{item.specRows.length}} 种规格</view>
+          </view>
+
+          <!-- 多规格：逐行展示每个规格的成本/毛利/原料 -->
+          <view wx:if="{{item.hasMultiSpec}}" class="recipe-specs">
+            <view wx:for="{{item.specRows}}" wx:key="name" wx:for-item="sp" class="spec-row">
+              <view class="spec-head">
+                <text class="spec-name">{{sp.name}}</text>
+                <view class="spec-badges">
+                  <text class="spec-cost">成本 ¥{{sp.cost}}</text>
+                  <text wx:if="{{sp.profitRate}}" class="spec-margin">毛利 ¥{{sp.profit}} ({{sp.profitRate}})</text>
+                  <text wx:else class="spec-margin dim">未设售价</text>
+                </view>
+              </view>
+              <view class="spec-ingredients">
+                <view wx:for="{{sp.topItems}}" wx:key="skuId" wx:for-item="it" class="ing-row inline">
+                  <view class="ing-dot" style="background:{{it.color}}"></view>
+                  <text class="ing-name">{{it.skuName}}</text>
+                  <text class="ing-amount">{{it.displayAmount}}</text>
+                </view>
+                <text wx:if="{{sp.itemCount > sp.topItems.length}}" class="ing-more">+{{sp.itemCount - sp.topItems.length}}</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- 单规格：保持原有原料清单 -->
+          <view wx:else class="recipe-ingredients">
+            <view wx:for="{{item.topItems}}" wx:key="skuId" wx:for-item="it" class="ing-row">
+              <view class="ing-dot" style="background:{{it.color}}"></view>
+              <text class="ing-name">{{it.skuName}}</text>
+              <text class="ing-amount">{{it.displayAmount}}</text>
+            </view>
+          </view>
+          <view class="recipe-action">
+            <button class="btn adjust-btn" catchtap="goEdit" data-id="{{item._id}}">调整配方</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:else class="empty">
+    <view class="empty-emoji">📝</view>
+    <view class="empty-text">{{keyword || categoryFilter!=='全部' ? '未找到匹配的配方' : '暂无配方，点击右上角新增'}}</view>
+  </view>
+
+  <!-- 底部批量操作栏 -->
+  <view wx:if="{{selecting}}" class="bottom-ops">
+    <view class="ops-info">已选 <text class="ops-count">{{selectedCount}}</text> 项</view>
+    <button class="btn danger" bindtap="batchDelete">删除</button>
+    <button class="btn ghost" bindtap="batchEdit">批量改分类</button>
+    <button class="btn primary" bindtap="enterSelect">完成</button>
+  </view>
+</view>
+
+<!-- 批量改分类弹层 -->
+<view wx:if="{{batchCatSheet}}" class="mask mask-tabbar {{themeClass}}" catchtouchmove="noop">
+  <view class="sheet" catchtouchmove="noop" >
+    <view class="sheet-title">批量改分类（{{selectedCount}} 项）</view>
+    <view class="sheet-close" bindtap="hideBatchCat">×</view>
+    <view class="sheet-body">
+      <view class="cat-grid">
+        <view wx:for="{{recipeCategories}}" wx:key="*this" class="cat-opt {{batchCatIdx===index?'active':''}}" bindtap="onBatchCat" data-idx="{{index}}">{{item}}</view>
+      </view>
+    </view>
+    <view class="sheet-footer">
+      <button class="btn primary block mt" bindtap="applyBatchCat" disabled="{{batchSaving}}">{{batchSaving ? '保存中…' : '应用'}}</button>
+      <button class="btn ghost block mt" bindtap="hideBatchCat">取消</button>
+    </view>
+  </view>
+</view>
+
+<!-- 全局自绘确认弹窗 -->
+<view wx:if="{{_modal.show}}" class="modal-mask {{_modal.themeClass}}" catchtouchmove="onModalNoop">
+  <view class="modal-box" catchtouchmove="onModalNoop">
+    <view class="modal-title">{{_modal.title}}</view>
+    <view class="modal-content">{{_modal.content}}</view>
+    <view class="modal-actions">
+      <button wx:if="{{_modal.showCancel}}" class="btn modal-btn-cancel" bindtap="onModalCancel">{{_modal.cancelText}}</button>
+      <button class="btn {{_modal.danger ? 'danger' : 'modal-btn-ok'}}" bindtap="onModalConfirm">{{_modal.confirmText}}</button>
+    </view>
+  </view>
+</view>
